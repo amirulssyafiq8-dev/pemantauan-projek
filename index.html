@@ -52,6 +52,19 @@
   .pill { display: inline-block; margin: 0 4px 3px 0; padding: 0 7px; border-radius: 999px; font-size: 0.75rem; border: 1px solid currentColor; white-space: nowrap; }
   .pill.bad, .late { color: var(--bad); } .pill.warn, .soon { color: var(--warn); } .pill.mute { color: var(--muted); }
   .late, .soon { font-weight: 700; }
+  .pie-tabs { display: flex; gap: 6px; }
+  .pie-tabs button { font: inherit; font-size: 0.8rem; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--muted); cursor: pointer; }
+  .pie-tabs button[aria-pressed=true] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .pie-wrap { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: center; }
+  .pie { width: min(220px, 70vw); }
+  .pie svg { display: block; width: 100%; height: auto; }
+  .pie .c1 { font: 400 28px Georgia, serif; fill: var(--fg); }
+  .pie .c2 { font-size: 11px; fill: var(--muted); }
+  .pie path { stroke: var(--panel); stroke-width: 2; }
+  .pie-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 0.9rem; min-width: 180px; }
+  .pie-legend li { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: baseline; }
+  .pie-legend .v { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+  .pie-legend .p { color: var(--muted); font-size: 0.8rem; grid-column: 2 / 4; margin-top: -6px; }
   details summary { cursor: pointer; font-weight: 600; }
   footer { font-size: 0.8rem; color: var(--muted); }
   @media (max-width: 640px) { .hide-n { display: none; } }
@@ -75,15 +88,15 @@
 
   <section class="grid2">
     <div class="card">
-      <h2>Status projek ikut kawasan</h2>
-      <p class="muted small">Bilangan projek mengikut status pelaksanaan. Angka merah di hujung bar ialah projek yang lewat.</p>
-      <div class="legend">
-        <span><i class="sw" style="background:var(--c-bm)"></i>BM</span>
-        <span><i class="sw" style="background:var(--c-dp)"></i>DP</span>
-        <span><i class="sw" style="background:var(--c-ss)"></i>SS</span>
-        <span><i class="sw" style="background:var(--c-batal)"></i>Batal</span>
+      <h2>Status keseluruhan projek</h2>
+      <div class="pie-tabs" role="tablist">
+        <button type="button" data-pie="bil" aria-pressed="true">Bilangan</button>
+        <button type="button" data-pie="nilai" aria-pressed="false">Nilai (RM)</button>
       </div>
-      <div class="chart" id="carta"></div>
+      <div class="pie-wrap">
+        <div class="pie" id="pai"></div>
+        <ul class="pie-legend" id="pai-legend"></ul>
+      </div>
     </div>
     <div class="card">
       <h2>Kontraktor dengan lebih dari satu projek</h2>
@@ -96,6 +109,18 @@
       </div>
     </div>
   </section>
+
+  <section class="card">
+      <h2>Status projek ikut kawasan</h2>
+      <p class="muted small">Bilangan projek mengikut status pelaksanaan. Angka merah di hujung bar ialah projek yang lewat.</p>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--c-bm)"></i>BM</span>
+        <span><i class="sw" style="background:var(--c-dp)"></i>DP</span>
+        <span><i class="sw" style="background:var(--c-ss)"></i>SS</span>
+        <span><i class="sw" style="background:var(--c-batal)"></i>Batal</span>
+      </div>
+      <div class="chart" id="carta"></div>
+    </section>
 
   <section class="card" id="senarai">
     <h2>Senarai projek</h2>
@@ -219,6 +244,44 @@
     });
   }
 
+  let pieMode = 'bil';
+  function pie() {
+    const NS = 'http://www.w3.org/2000/svg';
+    const box = $('pai'), leg = $('pai-legend');
+    box.replaceChildren(); leg.replaceChildren();
+    const defs = [['BM', 'Belum mula', 'var(--c-bm)'], ['DP', 'Dalam pelaksanaan', 'var(--c-dp)'], ['SS', 'Siap sepenuhnya', 'var(--c-ss)'], ['BATAL', 'Batal', 'var(--c-batal)']];
+    const val = (s) => pieMode === 'bil' ? rows.filter((r) => r.status === s).length : rows.filter((r) => r.status === s).reduce((a, r) => a + (r.nilai || 0), 0);
+    const parts = defs.map(([s, label, color]) => ({ s, label, color, v: val(s) }));
+    const total = parts.reduce((a, p) => a + p.v, 0) || 1;
+    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 200 200'); box.appendChild(svg);
+    const R = 96, r = 60, cx = 100, cy = 100;
+    let a0 = -Math.PI / 2;
+    const pt = (rad, a) => [cx + rad * Math.cos(a), cy + rad * Math.sin(a)];
+    parts.filter((p) => p.v > 0).forEach((p) => {
+      const a1 = a0 + (p.v / total) * Math.PI * 2 - (p.v === total ? 1e-4 : 0);
+      const big = a1 - a0 > Math.PI ? 1 : 0;
+      const [x0, y0] = pt(R, a0), [x1, y1] = pt(R, a1), [x2, y2] = pt(r, a1), [x3, y3] = pt(r, a0);
+      const path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', `M${x0},${y0} A${R},${R} 0 ${big} 1 ${x1},${y1} L${x2},${y2} A${r},${r} 0 ${big} 0 ${x3},${y3} Z`);
+      path.setAttribute('fill', p.color);
+      const t = document.createElementNS(NS, 'title');
+      t.textContent = `${p.label}: ${pieMode === 'bil' ? p.v + ' projek' : 'RM ' + fmt0.format(p.v)} (${(p.v / total * 100).toFixed(1)}%)`;
+      path.appendChild(t); svg.appendChild(path);
+      a0 = a1;
+    });
+    const t1 = document.createElementNS(NS, 'text'); t1.setAttribute('x', cx); t1.setAttribute('y', cy + 2); t1.setAttribute('text-anchor', 'middle'); t1.setAttribute('class', 'c1');
+    t1.textContent = pieMode === 'bil' ? String(total) : (total / 1e6).toFixed(2) + 'j';
+    const t2 = document.createElementNS(NS, 'text'); t2.setAttribute('x', cx); t2.setAttribute('y', cy + 20); t2.setAttribute('text-anchor', 'middle'); t2.setAttribute('class', 'c2');
+    t2.textContent = pieMode === 'bil' ? 'projek' : 'RM (juta)';
+    svg.append(t1, t2);
+    parts.forEach((p) => {
+      const li = el('li'); const sw = el('i', 'sw'); sw.style.background = p.color;
+      li.append(sw, el('span', '', p.label), el('span', 'v', pieMode === 'bil' ? String(p.v) : 'RM ' + fmt0.format(p.v)),
+        el('span', 'p', `${(p.v / total * 100).toFixed(1)}%`));
+      leg.appendChild(li);
+    });
+  }
+
   function kontraktor() {
     const tb = $('kontraktor'); tb.replaceChildren();
     const m = new Map();
@@ -282,6 +345,11 @@
       if (state.sort === b.dataset.sort) state.dir = -state.dir; else { state.sort = b.dataset.sort; state.dir = b.dataset.sort === 'nilai' ? -1 : 1; }
       table();
     }));
+    document.querySelectorAll('.pie-tabs button').forEach((b) => b.addEventListener('click', () => {
+      pieMode = b.dataset.pie;
+      document.querySelectorAll('.pie-tabs button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      pie();
+    }));
     let w = window.innerWidth;
     window.addEventListener('resize', () => { if (window.innerWidth !== w) { w = window.innerWidth; chart(); } });
   }
@@ -289,7 +357,7 @@
   fetch('data.json', { cache: 'no-cache' }).then((r) => r.json()).then((data) => {
     $('tarikh').textContent = tarikh(data.dikemaskini);
     rows = prepare(data);
-    summary(); chart(); kontraktor(); wire(); table();
+    summary(); pie(); chart(); kontraktor(); wire(); table();
   }).catch(() => { $('lead').textContent = 'Data tidak dapat dimuatkan. Cuba muat semula halaman.'; });
 })();
 </script>
