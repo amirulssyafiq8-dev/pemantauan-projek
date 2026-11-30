@@ -4,128 +4,139 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Status Projek ADUN &amp; Parlimen Daerah Petaling 2026</title>
+<title>Pemantauan Projek Petaling 2026</title>
 <style>
   :root {
-    --bg: #f4f2ee; --panel: #ffffff; --fg: #14213d; --text: #22262e; --muted: #6b6f78; --line: #e7e4de;
-    --navy: #14213d; --bad: #c0392b; --warn: #b9770e;
-    --c-ss: #2a7bd5; --c-dp: #8fb8ea; --c-bm: #eca200; --c-batal: #bdbab3;
+    --bg: #faf9f5; --panel: #ffffff; --fg: #1f1e1b; --muted: #6b6a64; --line: #e6e3da;
+    --bad: #b3261e; --warn: #a15c00; --c-bm: #8a8fd6; --c-dp: #d9a441; --c-ss: #4f9a6b; --c-batal: #c4c2bb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1b1a18; --panel: #252420; --fg: #ecebe6; --muted: #a3a199; --line: #3a3833; --bad: #f2867f; --warn: #e6b05a; }
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 20px 16px 48px; display: grid; gap: 18px; }
-  .hero { background: var(--navy); color: #fff; border-radius: 18px; padding: 26px 28px; }
-  .hero h1 { margin: 0; font-size: clamp(1.25rem, 3.4vw, 2.1rem); line-height: 1.15; font-weight: 800; letter-spacing: 0.2px; }
-  .hero p { margin: 8px 0 0; color: #c9d1e0; font-size: clamp(0.85rem, 1.8vw, 1rem); }
-  .tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
-  .card, .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
-  .tile { padding: 14px 18px; display: grid; gap: 2px; }
-  .tile.alert { border: 2px solid var(--bad); }
-  .tile .lbl { color: var(--muted); font-size: 0.9rem; }
-  .tile .num { font-size: 2.3rem; font-weight: 800; color: var(--fg); line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .tile.alert .num { color: var(--bad); } .tile.soon .num { color: var(--warn); }
-  .tile .sub { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
-  .card { padding: 20px 22px; display: grid; gap: 12px; align-content: start; min-width: 0; }
-  .card h2 { margin: 0; font-size: 1.3rem; color: var(--fg); font-weight: 700; }
-  .card .note { margin: -6px 0 0; color: var(--muted); font-size: 0.9rem; }
-  .row2 { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); }
-  @media (max-width: 860px) { .row2 { grid-template-columns: 1fr; } }
-  .donut { width: min(240px, 72vw); margin: 4px auto 0; }
-  .donut svg { display: block; width: 100%; height: auto; }
-  .donut path { stroke: var(--panel); stroke-width: 2; }
-  .donut .c1 { font-size: 34px; font-weight: 800; fill: var(--fg); }
-  .donut .c2 { font-size: 13px; fill: var(--muted); }
-  .legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .legend li { display: grid; grid-template-columns: 14px 1fr auto; gap: 10px; align-items: center; }
-  .legend .v { font-weight: 700; color: var(--fg); font-variant-numeric: tabular-nums; }
-  .sw { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
-  .bars { display: grid; }
-  .bar-row { display: grid; grid-template-columns: minmax(110px, 38%) 1fr; gap: 12px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); }
-  .bar-row:last-child { border-bottom: 0; }
-  .bar-name { color: var(--fg); font-size: 0.95rem; }
-  .bar-line { display: flex; align-items: center; gap: 3px; min-width: 0; flex-wrap: nowrap; }
-  .seg { height: 26px; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.78rem; font-weight: 700; min-width: 6px; flex: none; }
-  .bar-tot { margin-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
-  .bar-late { margin-left: 10px; color: var(--bad); font-weight: 700; white-space: nowrap; flex: none; }
-  .late-grid { display: grid; gap: 4px 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
-  .late-group h3 { margin: 8px 0 6px; font-size: 1rem; color: var(--fg); }
-  .late-group ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-  .late-group li { position: relative; padding-left: 18px; }
-  .late-group li::before { content: ""; position: absolute; left: 2px; top: 0.55em; width: 8px; height: 8px; border-radius: 50%; background: var(--bad); }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; display: grid; gap: 20px; }
+  h1 { font: 400 clamp(1.6rem, 4vw, 2.2rem)/1.15 Georgia, "Times New Roman", serif; margin: 0; }
+  h2 { font-size: 1.05rem; font-weight: 600; margin: 0; }
+  p { margin: 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.85rem; }
+  .lead b { font-weight: 700; }
+  .lead .bad { color: var(--bad); } .lead .warn { color: var(--warn); }
+  .tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+  .tile, .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  .tile { padding: 12px 16px; display: grid; gap: 4px; align-content: start; }
+  .tile .lbl { font-size: 0.8rem; color: var(--muted); }
+  .tile .num { font: 400 1.9rem/1.1 Georgia, serif; font-variant-numeric: tabular-nums; }
+  .tile.bad .num { color: var(--bad); } .tile.warn .num { color: var(--warn); }
+  .card { padding: 16px; display: grid; gap: 10px; min-width: 0; align-content: start; }
+  .grid2 { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.8rem; color: var(--muted); }
+  .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 5px; vertical-align: -1px; }
+  .chart svg { display: block; width: 100%; }
+  .chart text { font-size: 12px; fill: var(--fg); }
+  .chart .ax { fill: var(--muted); font-size: 11px; }
+  .chart .late { fill: var(--bad); font-weight: 700; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  select, input { font: inherit; font-size: 0.9rem; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text); min-width: 0; }
+  select, input { font: inherit; font-size: 0.9rem; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); min-width: 0; }
   input { flex: 1 1 200px; }
-  .count { color: var(--muted); font-size: 0.85rem; }
-  .tablebox { overflow: auto; max-height: 600px; border: 1px solid var(--line); border-radius: 10px; }
+  .tablebox { overflow: auto; max-height: 640px; border: 1px solid var(--line); border-radius: 8px; }
+  .tablebox.short { max-height: 360px; }
   table { border-collapse: collapse; width: 100%; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
-  th { position: sticky; top: 0; background: #faf9f6; text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line); padding: 7px 10px; white-space: nowrap; z-index: 1; }
+  th { position: sticky; top: 0; background: var(--panel); text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line); padding: 6px 10px; white-space: nowrap; z-index: 1; }
   th button { all: unset; cursor: pointer; }
   th[aria-sort=ascending] button::after { content: " ▲"; } th[aria-sort=descending] button::after { content: " ▼"; }
-  td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .r { text-align: right; } .nw { white-space: nowrap; } .proj { min-width: 230px; }
-  .st { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; color: #fff; }
-  .lateTxt { color: var(--bad); font-weight: 700; } .soonTxt { color: var(--warn); font-weight: 700; }
-  footer { color: var(--muted); font-size: 0.85rem; }
-  .jump { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
-  .jump a { color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 5px 14px; font-size: 0.85rem; font-weight: 600; }
-  #parts { display: grid; gap: 40px; margin-top: 6px; }
-  .part { display: grid; gap: 18px; scroll-margin-top: 12px; }
-  .part-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; border-left: 6px solid var(--navy); padding: 4px 0 4px 14px; }
-  .part-head h2 { margin: 0; font-size: clamp(1.15rem, 2.6vw, 1.6rem); color: var(--fg); font-weight: 800; }
-  @media (max-width: 640px) { .hide-n { display: none; } .hero { padding: 20px; } .bar-row { grid-template-columns: 1fr; gap: 4px; } }
+  td { padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .r { text-align: right; } .nw { white-space: nowrap; } .proj { min-width: 240px; }
+  .st { display: inline-block; padding: 0 7px; border-radius: 999px; border: 1px solid var(--line); font-size: 0.78rem; }
+  .pill { display: inline-block; margin: 0 4px 3px 0; padding: 0 7px; border-radius: 999px; font-size: 0.75rem; border: 1px solid currentColor; white-space: nowrap; }
+  .pill.bad, .late { color: var(--bad); } .pill.warn, .soon { color: var(--warn); } .pill.mute { color: var(--muted); }
+  .late, .soon { font-weight: 700; }
+  .pie-tabs { display: flex; gap: 6px; }
+  .pie-tabs button { font: inherit; font-size: 0.8rem; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--muted); cursor: pointer; }
+  .pie-tabs button[aria-pressed=true] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .pie-wrap { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: center; }
+  .pie { width: min(220px, 70vw); }
+  .pie svg { display: block; width: 100%; height: auto; }
+  .pie .c1 { font: 400 28px Georgia, serif; fill: var(--fg); }
+  .pie .c2 { font-size: 11px; fill: var(--muted); }
+  .pie path { stroke: var(--panel); stroke-width: 2; }
+  .pie-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 0.9rem; min-width: 180px; }
+  .pie-legend li { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: baseline; }
+  .pie-legend .v { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+  .pie-legend .p { color: var(--muted); font-size: 0.8rem; grid-column: 2 / 4; margin-top: -6px; }
+  details summary { cursor: pointer; font-weight: 600; }
+  footer { font-size: 0.8rem; color: var(--muted); }
+  @media (max-width: 640px) { .hide-n { display: none; } }
 </style>
 </head>
 <body>
 <main class="wrap">
-  <header class="hero">
-    <h1>STATUS PROJEK ADUN &amp; PARLIMEN DAERAH PETALING 2026</h1>
-    <p>Kemas kini <span id="tarikh">—</span> · Pejabat Daerah dan Tanah Petaling</p>
-    <nav class="jump"><a href="#adun">ADUN (Kategori B)</a><a href="#parlimen">Parlimen (ICU)</a><a href="#senarai">Senarai penuh</a></nav>
+  <header style="display:grid;gap:8px">
+    <h1>Pemantauan Projek Petaling 2026</h1>
+    <p class="lead" id="lead">Memuatkan data…</p>
+    <p class="muted small">Projek ADUN (Kategori B) dan Parlimen (ICU) Daerah Petaling. Data dikemas kini pada <b id="tarikh">—</b>; kiraan hari ikut tarikh hari ini.</p>
   </header>
 
-  <div id="parts"></div>
+  <section class="tiles">
+    <div class="tile"><span class="lbl">Jumlah projek</span><span class="num" id="k-jumlah">—</span><span class="lbl">Nilai RM <span id="k-nilai">—</span></span></div>
+    <div class="tile bad"><span class="lbl">Lewat tarikh siap</span><span class="num" id="k-lewat">—</span><span class="lbl">Nilai RM <span id="k-nlewat">—</span></span></div>
+    <div class="tile warn"><span class="lbl">Tamat dalam 14 hari</span><span class="num" id="k-tamat">—</span><span class="lbl">Status BM atau DP</span></div>
+    <div class="tile warn"><span class="lbl">Siap pada Disember</span><span class="num" id="k-risiko">—</span><span class="lbl">Risiko bayaran ke 2027</span></div>
+    <div class="tile"><span class="lbl">Tiada kemas kini &gt; 30 hari</span><span class="num" id="k-basi">—</span><span class="lbl">Projek belum SS</span></div>
+  </section>
 
-  <template id="part-tpl">
-    <section class="part">
-      <div class="part-head"><h2 class="p-tajuk"></h2></div>
-      <div class="tiles">
-        <div class="tile"><span class="lbl">Jumlah projek</span><span class="num k-jumlah">—</span><span class="sub k-nilai">—</span></div>
-        <div class="tile"><span class="lbl">Siap (SS)</span><span class="num k-ss">—</span><span class="sub k-sspct">—</span></div>
-        <div class="tile alert"><span class="lbl">Lewat tarikh siap</span><span class="num k-lewat">—</span><span class="sub k-nlewat">—</span></div>
-        <div class="tile soon"><span class="lbl">Tamat dalam 7 hari</span><span class="num k-tamat">—</span><span class="sub k-julat">—</span></div>
+  <section class="grid2">
+    <div class="card">
+      <h2>Status keseluruhan projek</h2>
+      <div class="pie-tabs" role="tablist">
+        <button type="button" data-pie="bil" aria-pressed="true">Bilangan</button>
+        <button type="button" data-pie="nilai" aria-pressed="false">Nilai (RM)</button>
       </div>
-      <div class="row2">
-        <div class="card">
-          <h2>Status projek</h2>
-          <div class="donut"></div>
-          <ul class="legend"></ul>
-          <span class="count donut-nilai"></span>
-        </div>
-        <div class="card">
-          <h2 class="bar-tajuk"></h2>
-          <p class="note">Bilangan projek ikut status. Angka merah ialah projek yang lewat.</p>
-          <div class="bars"></div>
-        </div>
+      <div class="pie-wrap">
+        <div class="pie" id="pai"></div>
+        <ul class="pie-legend" id="pai-legend"></ul>
       </div>
-      <div class="card">
-        <h2>Projek lewat tarikh siap</h2>
-        <p class="note late-sum">—</p>
-        <div class="late-grid"></div>
+    </div>
+    <div class="card">
+      <h2>Kontraktor dengan lebih dari satu projek</h2>
+      <p class="muted small">Kontraktor yang dah lewat di satu projek berisiko melewatkan projek lain.</p>
+      <div class="tablebox short">
+        <table>
+          <thead><tr><th>Kontraktor</th><th class="r">Projek</th><th class="r">Lewat</th><th>Kawasan</th></tr></thead>
+          <tbody id="kontraktor"></tbody>
+        </table>
       </div>
+    </div>
+  </section>
+
+  <section class="card">
+      <h2>Status projek ikut kawasan</h2>
+      <p class="muted small">Bilangan projek mengikut status pelaksanaan. Angka merah di hujung bar ialah projek yang lewat.</p>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--c-bm)"></i>BM</span>
+        <span><i class="sw" style="background:var(--c-dp)"></i>DP</span>
+        <span><i class="sw" style="background:var(--c-ss)"></i>SS</span>
+        <span><i class="sw" style="background:var(--c-batal)"></i>Batal</span>
+      </div>
+      <div class="chart" id="carta"></div>
     </section>
-  </template>
 
   <section class="card" id="senarai">
-    <h2>Senarai penuh projek</h2>
+    <h2>Senarai projek</h2>
+    <p class="muted small">Disusun ikut hari ke tarikh siap; nombor negatif bermakna dah lewat. Klik tajuk lajur untuk susun semula.</p>
     <div class="filters">
-      <select id="f-sumber" aria-label="Sumber"><option value="">ADUN &amp; Parlimen</option><option value="ADUN">ADUN sahaja</option><option value="Parlimen">Parlimen sahaja</option></select>
-      <select id="f-kawasan" aria-label="Kawasan"><option value="">Semua kawasan</option></select>
-      <select id="f-status" aria-label="Status">
-        <option value="">Semua status</option><option value="BM">BM – belum mula</option><option value="DP">DP – dalam pelaksanaan</option>
-        <option value="SS">SS – siap</option><option value="BATAL">Batal</option><option value="lewat">Lewat sahaja</option>
+      <select id="f-sumber" aria-label="Sumber peruntukan">
+        <option value="">ADUN &amp; Parlimen</option><option value="ADUN">ADUN sahaja</option><option value="Parlimen">Parlimen sahaja</option>
       </select>
-      <input id="f-cari" type="search" placeholder="Cari projek atau kontraktor" aria-label="Cari">
-      <span class="count" id="kiraan">—</span>
+      <select id="f-kawasan" aria-label="Kawasan"><option value="">Semua kawasan</option></select>
+      <select id="f-pantau" aria-label="Pantauan">
+        <option value="">Semua projek</option><option value="perlu">Perlu tindakan</option><option value="lewat">Lewat tarikh siap</option>
+        <option value="tamat14">Tamat dalam 14 hari</option><option value="risiko">Siap pada Disember</option>
+        <option value="basi">Tiada kemas kini &gt; 30 hari</option><option value="tiadaTarikh">Belum ada tarikh</option>
+      </select>
+      <input id="f-cari" type="search" placeholder="Cari projek, kontraktor atau kawasan" aria-label="Cari">
+      <span class="muted small" id="kiraan">—</span>
     </div>
     <div class="tablebox">
       <table>
@@ -139,187 +150,215 @@
           <th><button data-sort="status">Status</button></th>
           <th class="r"><button data-sort="hari">Hari</button></th>
           <th class="hide-n"><button data-sort="kemaskini">Kemas kini</button></th>
+          <th>Pantauan</th>
         </tr></thead>
         <tbody id="jadual"></tbody>
       </table>
     </div>
   </section>
 
-  <footer>Lewat = tarikh siap dah lepas tetapi status belum SS. Hari dikira setakat hari ini (waktu Malaysia); nombor negatif dalam jadual bermakna dah lewat. Pejabat Daerah dan Tanah Petaling.</footer>
+  <details class="card">
+    <summary>Takrif pantauan</summary>
+    <p class="muted small"><b>BM</b>: belum mula. <b>DP</b>: dalam pelaksanaan. <b>SS</b>: siap sepenuhnya. <b>Lewat</b>: tarikh siap dah lepas tetapi status masih BM atau DP. <b>Tamat 14 hari</b>: tarikh siap dalam 14 hari akan datang. <b>Siap Disember</b>: tarikh siap jatuh dalam bulan Disember, berisiko bayaran terbawa ke tahun depan. <b>Tiada kemas kini</b>: kemas kini terakhir lebih 30 hari lalu, atau tiada tarikh langsung. <b>Belum ada tarikh</b>: projek tanpa tarikh siap. Projek SS dan Batal tidak dipantau.</p>
+  </details>
+
+  <footer>Unit Pembangunan Fizikal, Pejabat Daerah dan Tanah Petaling.</footer>
 </main>
 
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
-  const fmt0 = new Intl.NumberFormat('en-MY', { maximumFractionDigits: 0 });
   const fmt2 = new Intl.NumberFormat('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const rm = (v) => 'RM' + fmt0.format(v);
+  const fmt0 = new Intl.NumberFormat('en-MY', { maximumFractionDigits: 0 });
   const tarikh = (s) => s ? s.slice(8, 10) + '.' + s.slice(5, 7) + '.' + s.slice(0, 4) : '';
-  const todayStr = new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10);
-  const today = Date.parse(todayStr);
-  const BULAN = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
-  const tarikhPanjang = (s) => `${+s.slice(8, 10)} ${BULAN[+s.slice(5, 7) - 1]} ${s.slice(0, 4)}`;
-  const STATUS = [['SS', 'SS – siap', 'var(--c-ss)'], ['DP', 'DP – dalam pelaksanaan', 'var(--c-dp)'], ['BM', 'BM – belum mula', 'var(--c-bm)'], ['BATAL', 'Batal', 'var(--c-batal)']];
-  const PARTS = [
-    { id: 'adun', sumber: 'ADUN', tajuk: 'Projek ADUN (Kategori B)', bar: 'Projek mengikut DUN' },
-    { id: 'parlimen', sumber: 'Parlimen', tajuk: 'Projek Parlimen (ICU)', bar: 'Projek mengikut Parlimen' },
-  ];
-  let all = [];
-  const state = { sumber: '', kawasan: '', status: '', cari: '', sort: 'hari', dir: 1 };
+  const today = Date.parse(new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10));
+  const state = { sumber: '', kawasan: '', pantau: '', cari: '', sort: 'hari', dir: 1 };
+  let rows = [];
 
   function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
-  const cmpK = (a, b) => a.localeCompare(b, 'ms', { numeric: true });
-  const sum = (rs) => rs.reduce((a, r) => a + r.nilai, 0);
 
   function prepare(data) {
     const out = [];
     data.kawasan.forEach((g) => g.p.forEach((p, i) => {
-      const [projek, kontraktor, nilai, siap, status, kemaskini, progres] = p;
+      const [projek, kontraktor, nilai, siap, status, kemaskini] = p;
       const selesai = status === 'SS' || status === 'BATAL';
       const h = siap ? Math.round((Date.parse(siap) - today) / 864e5) : null;
-      out.push({ sumber: g.s, kawasan: g.k, bil: i + 1, projek, kontraktor, nilai: nilai || 0, siap, status, kemaskini, progres: progres || '',
-        hari: selesai ? null : h, lewat: !selesai && h !== null && h < 0, tamat7: !selesai && h !== null && h >= 0 && h <= 7 });
+      const sejak = kemaskini ? Math.round((today - Date.parse(kemaskini)) / 864e5) : null;
+      const m = {
+        lewat: !selesai && h !== null && h < 0,
+        tamat14: !selesai && h !== null && h >= 0 && h <= 14,
+        risiko: !selesai && !!siap && siap.slice(5, 7) === '12',
+        basi: !selesai && (sejak === null || sejak > 30),
+        tiadaTarikh: !selesai && !siap,
+      };
+      out.push({ sumber: g.s, kawasan: g.k, bil: i + 1, projek, kontraktor, nilai, siap, status, kemaskini, hari: selesai ? null : h, ...m });
     }));
     return out;
   }
 
-  function tiles(root, rows) {
-    const q = (c) => root.querySelector(c);
-    const ss = rows.filter((r) => r.status === 'SS').length, late = rows.filter((r) => r.lewat);
-    q('.k-jumlah').textContent = rows.length; q('.k-nilai').textContent = rm(sum(rows));
-    q('.k-ss').textContent = ss; q('.k-sspct').textContent = `${rows.length ? Math.round(ss / rows.length * 100) : 0}% daripada projek`;
-    q('.k-lewat').textContent = late.length; q('.k-nlewat').textContent = rm(sum(late));
-    q('.k-tamat').textContent = rows.filter((r) => r.tamat7).length;
-    const end = new Date(today + 7 * 864e5).toISOString().slice(0, 10);
-    q('.k-julat').textContent = `${tarikh(todayStr).slice(0, 5)} – ${tarikh(end).slice(0, 5)}`;
+  function summary() {
+    const n = (k) => rows.filter((r) => r[k]).length;
+    const sum = (rs) => rs.reduce((a, r) => a + (r.nilai || 0), 0);
+    const s = { jumlah: rows.length, nilai: sum(rows), lewat: n('lewat'), nlewat: sum(rows.filter((r) => r.lewat)), tamat: n('tamat14'), risiko: n('risiko'), basi: n('basi') };
+    $('k-jumlah').textContent = s.jumlah; $('k-nilai').textContent = fmt0.format(s.nilai);
+    $('k-lewat').textContent = s.lewat; $('k-nlewat').textContent = fmt0.format(s.nlewat);
+    $('k-tamat').textContent = s.tamat; $('k-risiko').textContent = s.risiko; $('k-basi').textContent = s.basi;
+    const lead = $('lead'); lead.replaceChildren(
+      el('b', 'bad', String(s.lewat)), document.createTextNode(' projek dah melepasi tarikh siap tetapi belum SS, '),
+      el('b', 'warn', String(s.tamat)), document.createTextNode(' akan tamat dalam 14 hari, dan '),
+      el('b', 'warn', String(s.risiko)), document.createTextNode(' dijadual siap pada bulan Disember, hampir dengan tutup bayaran akhir tahun.'));
   }
 
-  function donut(root, rows) {
+  function chart() {
+    const box = $('carta'); box.replaceChildren();
+    const groups = [];
+    const byK = new Map();
+    rows.forEach((r) => { if (!byK.has(r.kawasan)) { const g = { kawasan: r.kawasan, sumber: r.sumber, BM: 0, DP: 0, SS: 0, BATAL: 0, lewat: 0 }; byK.set(r.kawasan, g); groups.push(g); } const g = byK.get(r.kawasan); g[r.status]++; if (r.lewat) g.lewat++; });
+    groups.sort((a, b) => a.sumber.localeCompare(b.sumber) || a.kawasan.localeCompare(b.kawasan));
     const NS = 'http://www.w3.org/2000/svg';
-    const box = root.querySelector('.donut'), leg = root.querySelector('.legend');
-    const parts = STATUS.map(([s, label, color]) => ({ s, label, color, v: rows.filter((r) => r.status === s).length }));
-    const total = rows.length || 1;
+    const W = box.clientWidth || 600, rowH = 24, top = 4, right = 60;
+    const svg = document.createElementNS(NS, 'svg');
+    box.appendChild(svg);
+    const probe = document.createElementNS(NS, 'text'); svg.appendChild(probe);
+    let left = 0; groups.forEach((g) => { probe.textContent = g.kawasan; left = Math.max(left, probe.getComputedTextLength()); }); probe.remove();
+    left = Math.min(Math.ceil(left) + 10, W * 0.58);
+    const H = top + groups.length * rowH + 20;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
+    const max = Math.max(1, ...groups.map((g) => g.BM + g.DP + g.SS + g.BATAL));
+    const x = (v) => left + (v / max) * (W - right - left);
+    const mk = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; svg.appendChild(e); return e; };
+    const step = max > 20 ? 10 : 5;
+    for (let t = 0; t <= max; t += step) { mk('line', { x1: x(t), x2: x(t), y1: top, y2: top + groups.length * rowH, stroke: 'var(--line)' }); mk('text', { x: x(t), y: H - 4, 'text-anchor': 'middle', class: 'ax' }, t); }
+    const colors = { BM: 'var(--c-bm)', DP: 'var(--c-dp)', SS: 'var(--c-ss)', BATAL: 'var(--c-batal)' };
+    groups.forEach((g, i) => {
+      const y = top + i * rowH, bh = rowH - 8;
+      mk('text', { x: left - 8, y: y + rowH / 2, dy: '0.35em', 'text-anchor': 'end' }, g.kawasan);
+      let acc = 0;
+      ['BM', 'DP', 'SS', 'BATAL'].forEach((s) => {
+        if (!g[s]) return;
+        const r = mk('rect', { x: x(acc) + (acc ? 1 : 0), y: y + 4, width: Math.max(0, x(acc + g[s]) - x(acc) - (acc ? 1 : 0)), height: bh, rx: 2, fill: colors[s] });
+        const tt = document.createElementNS(NS, 'title'); tt.textContent = `${g.kawasan} · ${s === 'BATAL' ? 'Batal' : s}: ${g[s]}`; r.appendChild(tt);
+        acc += g[s];
+      });
+      if (g.lewat) mk('text', { x: x(acc) + 6, y: y + rowH / 2, dy: '0.35em', class: 'late' }, g.lewat + ' lewat');
+    });
+  }
+
+  let pieMode = 'bil';
+  function pie() {
+    const NS = 'http://www.w3.org/2000/svg';
+    const box = $('pai'), leg = $('pai-legend');
+    box.replaceChildren(); leg.replaceChildren();
+    const defs = [['BM', 'Belum mula', 'var(--c-bm)'], ['DP', 'Dalam pelaksanaan', 'var(--c-dp)'], ['SS', 'Siap sepenuhnya', 'var(--c-ss)'], ['BATAL', 'Batal', 'var(--c-batal)']];
+    const val = (s) => pieMode === 'bil' ? rows.filter((r) => r.status === s).length : rows.filter((r) => r.status === s).reduce((a, r) => a + (r.nilai || 0), 0);
+    const parts = defs.map(([s, label, color]) => ({ s, label, color, v: val(s) }));
+    const total = parts.reduce((a, p) => a + p.v, 0) || 1;
     const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 200 200'); box.appendChild(svg);
-    const R = 96, r = 62, c = 100; let a0 = -Math.PI / 2;
-    const pt = (rad, a) => [c + rad * Math.cos(a), c + rad * Math.sin(a)];
-    parts.filter((p) => p.v).forEach((p) => {
-      const a1 = a0 + (p.v / total) * Math.PI * 2 - (p.v === total ? 1e-4 : 0), big = a1 - a0 > Math.PI ? 1 : 0;
+    const R = 96, r = 60, cx = 100, cy = 100;
+    let a0 = -Math.PI / 2;
+    const pt = (rad, a) => [cx + rad * Math.cos(a), cy + rad * Math.sin(a)];
+    parts.filter((p) => p.v > 0).forEach((p) => {
+      const a1 = a0 + (p.v / total) * Math.PI * 2 - (p.v === total ? 1e-4 : 0);
+      const big = a1 - a0 > Math.PI ? 1 : 0;
       const [x0, y0] = pt(R, a0), [x1, y1] = pt(R, a1), [x2, y2] = pt(r, a1), [x3, y3] = pt(r, a0);
       const path = document.createElementNS(NS, 'path');
       path.setAttribute('d', `M${x0},${y0} A${R},${R} 0 ${big} 1 ${x1},${y1} L${x2},${y2} A${r},${r} 0 ${big} 0 ${x3},${y3} Z`);
       path.setAttribute('fill', p.color);
-      const t = document.createElementNS(NS, 'title'); t.textContent = `${p.label}: ${p.v} (${(p.v / total * 100).toFixed(1)}%)`; path.appendChild(t);
-      svg.appendChild(path); a0 = a1;
+      const t = document.createElementNS(NS, 'title');
+      t.textContent = `${p.label}: ${pieMode === 'bil' ? p.v + ' projek' : 'RM ' + fmt0.format(p.v)} (${(p.v / total * 100).toFixed(1)}%)`;
+      path.appendChild(t); svg.appendChild(path);
+      a0 = a1;
     });
-    const txt = (y, cls, s) => { const t = document.createElementNS(NS, 'text'); t.setAttribute('x', c); t.setAttribute('y', y); t.setAttribute('text-anchor', 'middle'); t.setAttribute('class', cls); t.textContent = s; svg.appendChild(t); };
-    txt(c + 6, 'c1', String(rows.length)); txt(c + 28, 'c2', 'projek');
-    parts.filter((p) => p.v || p.s !== 'BATAL').forEach((p) => {
+    const t1 = document.createElementNS(NS, 'text'); t1.setAttribute('x', cx); t1.setAttribute('y', cy + 2); t1.setAttribute('text-anchor', 'middle'); t1.setAttribute('class', 'c1');
+    t1.textContent = pieMode === 'bil' ? String(total) : (total / 1e6).toFixed(2) + 'j';
+    const t2 = document.createElementNS(NS, 'text'); t2.setAttribute('x', cx); t2.setAttribute('y', cy + 20); t2.setAttribute('text-anchor', 'middle'); t2.setAttribute('class', 'c2');
+    t2.textContent = pieMode === 'bil' ? 'projek' : 'RM (juta)';
+    svg.append(t1, t2);
+    parts.forEach((p) => {
       const li = el('li'); const sw = el('i', 'sw'); sw.style.background = p.color;
-      li.append(sw, el('span', '', p.label), el('span', 'v', String(p.v))); leg.appendChild(li);
-    });
-    root.querySelector('.donut-nilai').textContent = 'Nilai ' + rm(sum(rows));
-  }
-
-  function bars(root, rows) {
-    const box = root.querySelector('.bars');
-    const groups = [], byK = new Map();
-    rows.forEach((r) => { if (!byK.has(r.kawasan)) { const g = { k: r.kawasan, SS: 0, DP: 0, BM: 0, BATAL: 0, n: 0, lewat: 0 }; byK.set(r.kawasan, g); groups.push(g); } const g = byK.get(r.kawasan); g[r.status]++; g.n++; if (r.lewat) g.lewat++; });
-    groups.sort((a, b) => cmpK(a.k, b.k));
-    const max = Math.max(1, ...groups.map((g) => g.n));
-    groups.forEach((g) => {
-      const row = el('div', 'bar-row'); row.appendChild(el('span', 'bar-name', g.k));
-      const line = el('div', 'bar-line');
-      STATUS.forEach(([s, label, color]) => {
-        if (!g[s]) return;
-        const seg = el('span', 'seg', g[s] / max >= 0.06 ? String(g[s]) : '');
-        seg.style.background = color; seg.style.width = `calc((100% - 120px) * ${g[s] / max})`; seg.title = `${label}: ${g[s]}`;
-        line.appendChild(seg);
-      });
-      line.appendChild(el('span', 'bar-tot', String(g.n)));
-      if (g.lewat) line.appendChild(el('span', 'bar-late', g.lewat + ' lewat'));
-      row.appendChild(line); box.appendChild(row);
+      li.append(sw, el('span', '', p.label), el('span', 'v', pieMode === 'bil' ? String(p.v) : 'RM ' + fmt0.format(p.v)),
+        el('span', 'p', `${(p.v / total * 100).toFixed(1)}%`));
+      leg.appendChild(li);
     });
   }
 
-  function lateList(root, rows) {
-    const late = rows.filter((r) => r.lewat).sort((a, b) => a.hari - b.hari);
-    root.querySelector('.late-sum').textContent = late.length ? `${late.length} projek · nilai ${rm(sum(late))}` : 'Tiada projek lewat buat masa ini.';
-    const box = root.querySelector('.late-grid');
-    const groups = new Map();
-    late.forEach((r) => { if (!groups.has(r.kawasan)) groups.set(r.kawasan, []); groups.get(r.kawasan).push(r); });
-    [...groups].sort((a, b) => b[1].length - a[1].length || cmpK(a[0], b[0])).forEach(([k, rs]) => {
-      const g = el('div', 'late-group'); g.appendChild(el('h3', '', k));
-      const ul = el('ul');
-      rs.forEach((r) => ul.appendChild(el('li', '', `${r.projek} – ${-r.hari} hari${r.progres ? ` (${r.progres})` : ''}`)));
-      g.appendChild(ul); box.appendChild(g);
+  function kontraktor() {
+    const tb = $('kontraktor'); tb.replaceChildren();
+    const m = new Map();
+    rows.filter((r) => r.kontraktor).forEach((r) => { if (!m.has(r.kontraktor)) m.set(r.kontraktor, []); m.get(r.kontraktor).push(r); });
+    [...m].filter(([, ps]) => ps.length > 1).map(([k, ps]) => ({
+      k, n: ps.length, l: ps.filter((p) => p.lewat).length, kw: [...new Set(ps.map((p) => p.kawasan.split(' ')[0]))].join(', '),
+    })).sort((a, b) => b.l - a.l || b.n - a.n || a.k.localeCompare(b.k)).forEach((r) => {
+      const tr = el('tr');
+      tr.append(el('td', '', r.k), el('td', 'r', String(r.n)), el('td', 'r' + (r.l ? ' late' : ''), String(r.l)), el('td', '', r.kw));
+      tb.appendChild(tr);
     });
   }
 
-  function fillKawasan() {
-    const sel = $('f-kawasan'); sel.replaceChildren(new Option('Semua kawasan', ''));
-    const ks = [...new Set(all.filter((r) => !state.sumber || r.sumber === state.sumber).map((r) => r.kawasan))].sort(cmpK);
-    ks.forEach((k) => sel.appendChild(new Option(k, k)));
-    if (!ks.includes(state.kawasan)) state.kawasan = '';
-    sel.value = state.kawasan;
+  function visible() {
+    const c = state.cari.trim().toLowerCase();
+    const vs = rows.filter((r) =>
+      (!state.sumber || r.sumber === state.sumber) && (!state.kawasan || r.kawasan === state.kawasan) &&
+      (!state.pantau || (state.pantau === 'perlu' ? (r.lewat || r.tamat14 || r.basi || r.tiadaTarikh) : r[state.pantau])) &&
+      (!c || [r.projek, r.kontraktor, r.kawasan].join(' ').toLowerCase().includes(c)));
+    const k = state.sort, d = state.dir;
+    const empty = (v) => v === null || v === undefined || v === '';
+    vs.sort((a, b) => {
+      const va = a[k], vb = b[k], na = empty(va), nb = empty(vb);
+      if (na !== nb) return na ? 1 : -1;
+      const base = a.kawasan.localeCompare(b.kawasan) || a.bil - b.bil;
+      if (na) return base;
+      return (typeof va === 'number' ? va - vb : String(va).localeCompare(String(vb))) * d || base;
+    });
+    return vs;
   }
 
   function table() {
-    const c = state.cari.trim().toLowerCase();
-    const base = all.filter((r) => !state.sumber || r.sumber === state.sumber);
-    const vs = base.filter((r) => (!state.kawasan || r.kawasan === state.kawasan) &&
-      (!state.status || (state.status === 'lewat' ? r.lewat : r.status === state.status)) &&
-      (!c || [r.projek, r.kontraktor, r.kawasan].join(' ').toLowerCase().includes(c)));
-    const k = state.sort, d = state.dir, empty = (v) => v === null || v === undefined || v === '';
-    vs.sort((a, b) => {
-      const va = a[k], vb = b[k], na = empty(va), nb = empty(vb);
-      const b0 = cmpK(a.kawasan, b.kawasan) || a.bil - b.bil;
-      if (na !== nb) return na ? 1 : -1;
-      if (na) return b0;
-      return (typeof va === 'number' ? va - vb : String(va).localeCompare(String(vb))) * d || b0;
-    });
-    $('kiraan').textContent = `${vs.length} daripada ${base.length} projek`;
+    const vs = visible();
+    $('kiraan').textContent = `${vs.length} daripada ${rows.length} projek`;
     const tb = $('jadual'); tb.replaceChildren();
-    const color = Object.fromEntries(STATUS.map(([s, , col]) => [s, col]));
     vs.forEach((r) => {
       const tr = el('tr');
-      const st = el('td'); const b = el('span', 'st', r.status === 'BATAL' ? 'Batal' : r.status); b.style.background = color[r.status]; st.appendChild(b);
-      tr.append(el('td', 'nw', r.kawasan), el('td', 'r', String(r.bil)), el('td', 'proj', r.projek), el('td', 'hide-n', r.kontraktor),
+      const st = el('td'); st.appendChild(el('span', 'st', r.status === 'BATAL' ? 'Batal' : r.status));
+      const pc = el('td');
+      [[r.lewat, 'Lewat', 'bad'], [r.tamat14, 'Tamat 14 hari', 'warn'], [r.risiko, 'Siap Disember', 'warn'], [r.basi, 'Tiada kemas kini', 'mute'], [r.tiadaTarikh, 'Belum ada tarikh', 'mute']]
+        .forEach(([on, t, cl]) => { if (on) pc.appendChild(el('span', 'pill ' + cl, t)); });
+      tr.append(
+        el('td', 'nw', r.kawasan), el('td', 'r', String(r.bil)), el('td', 'proj', r.projek), el('td', 'hide-n', r.kontraktor),
         el('td', 'r', r.nilai ? fmt2.format(r.nilai) : ''), el('td', 'nw', tarikh(r.siap)), st,
-        el('td', 'r' + (r.lewat ? ' lateTxt' : r.tamat7 ? ' soonTxt' : ''), r.hari === null ? '' : String(r.hari)),
-        el('td', 'nw hide-n', tarikh(r.kemaskini)));
+        el('td', 'r' + (r.lewat ? ' late' : r.tamat14 ? ' soon' : ''), r.hari === null ? '' : String(r.hari)),
+        el('td', 'nw hide-n', tarikh(r.kemaskini)), pc);
       tb.appendChild(tr);
     });
-    document.querySelectorAll('#senarai th').forEach((th) => { const bt = th.querySelector('button'); if (bt) th.setAttribute('aria-sort', bt.dataset.sort === state.sort ? (state.dir > 0 ? 'ascending' : 'descending') : 'none'); });
-  }
-
-  function build() {
-    const tpl = $('part-tpl'), host = $('parts');
-    PARTS.forEach((p) => {
-      const root = tpl.content.firstElementChild.cloneNode(true);
-      root.id = p.id;
-      root.querySelector('.p-tajuk').textContent = p.tajuk;
-      root.querySelector('.bar-tajuk').textContent = p.bar;
-      host.appendChild(root);
-      const rows = all.filter((r) => r.sumber === p.sumber);
-      tiles(root, rows); donut(root, rows); bars(root, rows); lateList(root, rows);
+    document.querySelectorAll('#senarai th').forEach((th) => {
+      const b = th.querySelector('button'); if (!b) return;
+      th.setAttribute('aria-sort', b.dataset.sort === state.sort ? (state.dir > 0 ? 'ascending' : 'descending') : 'none');
     });
   }
 
   function wire() {
-    $('f-sumber').addEventListener('change', (e) => { state.sumber = e.target.value; fillKawasan(); table(); });
-    [['f-kawasan', 'kawasan', 'change'], ['f-status', 'status', 'change'], ['f-cari', 'cari', 'input']]
+    const ks = [...new Set(rows.map((r) => r.kawasan))].sort();
+    ks.forEach((k) => $('f-kawasan').appendChild(new Option(k, k)));
+    [['f-sumber', 'sumber', 'change'], ['f-kawasan', 'kawasan', 'change'], ['f-pantau', 'pantau', 'change'], ['f-cari', 'cari', 'input']]
       .forEach(([id, key, ev]) => $(id).addEventListener(ev, (e) => { state[key] = e.target.value; table(); }));
     document.querySelectorAll('#senarai th button').forEach((b) => b.addEventListener('click', () => {
       if (state.sort === b.dataset.sort) state.dir = -state.dir; else { state.sort = b.dataset.sort; state.dir = b.dataset.sort === 'nilai' ? -1 : 1; }
       table();
     }));
+    document.querySelectorAll('.pie-tabs button').forEach((b) => b.addEventListener('click', () => {
+      pieMode = b.dataset.pie;
+      document.querySelectorAll('.pie-tabs button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      pie();
+    }));
+    let w = window.innerWidth;
+    window.addEventListener('resize', () => { if (window.innerWidth !== w) { w = window.innerWidth; chart(); } });
   }
 
   fetch('data.json', { cache: 'no-cache' }).then((r) => r.json()).then((data) => {
-    $('tarikh').textContent = tarikhPanjang(data.dikemaskini);
-    all = prepare(data); build(); fillKawasan(); wire(); table();
-    if (location.hash) { const t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
-  }).catch(() => { $('kiraan').textContent = 'Data tidak dapat dimuatkan. Cuba muat semula halaman.'; });
+    $('tarikh').textContent = tarikh(data.dikemaskini);
+    rows = prepare(data);
+    summary(); pie(); chart(); kontraktor(); wire(); table();
+  }).catch(() => { $('lead').textContent = 'Data tidak dapat dimuatkan. Cuba muat semula halaman.'; });
 })();
 </script>
 </body>
