@@ -55,8 +55,12 @@
   .pie-tabs { display: flex; gap: 6px; }
   .pie-tabs button { font: inherit; font-size: 0.8rem; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--muted); cursor: pointer; }
   .pie-tabs button[aria-pressed=true] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .pie-split { display: grid; gap: 18px; }
+  .pie-part { display: grid; gap: 10px; }
+  .pie-part + .pie-part { border-top: 1px solid var(--line); padding-top: 16px; }
+  .pie-part h3 { margin: 0; font-size: 0.95rem; font-weight: 600; text-align: center; }
   .pie-wrap { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: center; }
-  .pie { width: min(220px, 70vw); }
+  .pie { width: min(180px, 60vw); }
   .pie svg { display: block; width: 100%; height: auto; }
   .pie .c1 { font: 400 28px Georgia, serif; fill: var(--fg); }
   .pie .c2 { font-size: 11px; fill: var(--muted); }
@@ -93,9 +97,21 @@
         <button type="button" data-pie="bil" aria-pressed="true">Bilangan</button>
         <button type="button" data-pie="nilai" aria-pressed="false">Nilai (RM)</button>
       </div>
-      <div class="pie-wrap">
-        <div class="pie" id="pai"></div>
-        <ul class="pie-legend" id="pai-legend"></ul>
+      <div class="pie-split">
+        <div class="pie-part">
+          <h3>ADUN (Kategori B)</h3>
+          <div class="pie-wrap">
+            <div class="pie" id="pai-ADUN"></div>
+            <ul class="pie-legend" id="pai-legend-ADUN"></ul>
+          </div>
+        </div>
+        <div class="pie-part">
+          <h3>Parlimen (ICU)</h3>
+          <div class="pie-wrap">
+            <div class="pie" id="pai-Parlimen"></div>
+            <ul class="pie-legend" id="pai-legend-Parlimen"></ul>
+          </div>
+        </div>
       </div>
     </div>
     <div class="card">
@@ -245,12 +261,15 @@
   }
 
   let pieMode = 'bil';
-  function pie() {
+  function pie() { PIE_SUMBER.forEach(pieOne); }
+  const PIE_SUMBER = ['ADUN', 'Parlimen'];
+  function pieOne(sumber) {
     const NS = 'http://www.w3.org/2000/svg';
-    const box = $('pai'), leg = $('pai-legend');
+    const box = $('pai-' + sumber), leg = $('pai-legend-' + sumber);
+    const rs = rows.filter((r) => r.sumber === sumber);
     box.replaceChildren(); leg.replaceChildren();
     const defs = [['BM', 'Belum mula', 'var(--c-bm)'], ['DP', 'Dalam pelaksanaan', 'var(--c-dp)'], ['SS', 'Siap sepenuhnya', 'var(--c-ss)'], ['BATAL', 'Batal', 'var(--c-batal)']];
-    const val = (s) => pieMode === 'bil' ? rows.filter((r) => r.status === s).length : rows.filter((r) => r.status === s).reduce((a, r) => a + (r.nilai || 0), 0);
+    const val = (s) => pieMode === 'bil' ? rs.filter((r) => r.status === s).length : rs.filter((r) => r.status === s).reduce((a, r) => a + (r.nilai || 0), 0);
     const parts = defs.map(([s, label, color]) => ({ s, label, color, v: val(s) }));
     const total = parts.reduce((a, p) => a + p.v, 0) || 1;
     const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 200 200'); box.appendChild(svg);
@@ -274,7 +293,7 @@
     const t2 = document.createElementNS(NS, 'text'); t2.setAttribute('x', cx); t2.setAttribute('y', cy + 20); t2.setAttribute('text-anchor', 'middle'); t2.setAttribute('class', 'c2');
     t2.textContent = pieMode === 'bil' ? 'projek' : 'RM (juta)';
     svg.append(t1, t2);
-    parts.forEach((p) => {
+    parts.filter((p) => p.v || p.s !== 'BATAL').forEach((p) => {
       const li = el('li'); const sw = el('i', 'sw'); sw.style.background = p.color;
       li.append(sw, el('span', '', p.label), el('span', 'v', pieMode === 'bil' ? String(p.v) : 'RM ' + fmt0.format(p.v)),
         el('span', 'p', `${(p.v / total * 100).toFixed(1)}%`));
