@@ -55,9 +55,9 @@
   .pie-tabs { display: flex; gap: 6px; }
   .pie-tabs button { font: inherit; font-size: 0.8rem; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--muted); cursor: pointer; }
   .pie-tabs button[aria-pressed=true] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-  .pie-split { display: grid; gap: 18px; }
+  .pie-split { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
   .pie-part { display: grid; gap: 10px; }
-  .pie-part + .pie-part { border-top: 1px solid var(--line); padding-top: 16px; }
+  .pie-part { border-top: 1px solid var(--line); padding-top: 16px; }
   .pie-part h3 { margin: 0; font-size: 0.95rem; font-weight: 600; text-align: center; }
   .pie-wrap { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: center; }
   .pie { width: min(180px, 60vw); }
@@ -79,7 +79,7 @@
   <header style="display:grid;gap:8px">
     <h1>Pemantauan Projek Petaling 2026</h1>
     <p class="lead" id="lead">Memuatkan data…</p>
-    <p class="muted small">Projek ADUN (Kategori B) dan Parlimen (ICU) Daerah Petaling. Data dikemas kini pada <b id="tarikh">—</b>; kiraan hari ikut tarikh hari ini.</p>
+    <p class="muted small">Projek ADUN (Kategori B), Parlimen (ICU), KSP (KitaSelangor Penyayang) dan Peruntukan Kerajaan Negeri, Daerah Petaling. Data dikemas kini pada <b id="tarikh">—</b>; kiraan hari ikut tarikh hari ini.</p>
   </header>
 
   <section class="tiles">
@@ -97,22 +97,7 @@
         <button type="button" data-pie="bil" aria-pressed="true">Bilangan</button>
         <button type="button" data-pie="nilai" aria-pressed="false">Nilai (RM)</button>
       </div>
-      <div class="pie-split">
-        <div class="pie-part">
-          <h3>ADUN (Kategori B)</h3>
-          <div class="pie-wrap">
-            <div class="pie" id="pai-ADUN"></div>
-            <ul class="pie-legend" id="pai-legend-ADUN"></ul>
-          </div>
-        </div>
-        <div class="pie-part">
-          <h3>Parlimen (ICU)</h3>
-          <div class="pie-wrap">
-            <div class="pie" id="pai-Parlimen"></div>
-            <ul class="pie-legend" id="pai-legend-Parlimen"></ul>
-          </div>
-        </div>
-      </div>
+      <div class="pie-split" id="pie-split"></div>
     </div>
     <div class="card">
       <h2>Kontraktor dengan lebih dari satu projek</h2>
@@ -143,7 +128,7 @@
     <p class="muted small">Disusun ikut hari ke tarikh siap; nombor negatif bermakna dah lewat. Klik tajuk lajur untuk susun semula.</p>
     <div class="filters">
       <select id="f-sumber" aria-label="Sumber peruntukan">
-        <option value="">ADUN &amp; Parlimen</option><option value="ADUN">ADUN sahaja</option><option value="Parlimen">Parlimen sahaja</option>
+        <option value="">Semua peruntukan</option><option value="ADUN">ADUN (Kategori B)</option><option value="Parlimen">Parlimen (ICU)</option><option value="KSP">KSP</option><option value="Negeri">Kerajaan Negeri</option>
       </select>
       <select id="f-kawasan" aria-label="Kawasan"><option value="">Semua kawasan</option></select>
       <select id="f-pantau" aria-label="Pantauan">
@@ -195,8 +180,10 @@
 
   function prepare(data) {
     const out = [];
+    const PREFIX = { KSP: 'KSP · ', Negeri: 'Negeri · ' };
     data.kawasan.forEach((g) => g.p.forEach((p, i) => {
       const [projek, kontraktor, nilai, siap, status, kemaskini] = p;
+      const kod = g.s === 'Negeri' ? 'Negeri' : (g.s === 'KSP' ? 'KSP ' : '') + g.k.split(' ')[0];
       const selesai = status === 'SS' || status === 'BATAL';
       const h = siap ? Math.round((Date.parse(siap) - today) / 864e5) : null;
       const sejak = kemaskini ? Math.round((today - Date.parse(kemaskini)) / 864e5) : null;
@@ -207,7 +194,7 @@
         basi: !selesai && (sejak === null || sejak > 30),
         tiadaTarikh: !selesai && !siap,
       };
-      out.push({ sumber: g.s, kawasan: g.k, bil: i + 1, projek, kontraktor, nilai, siap, status, kemaskini, hari: selesai ? null : h, ...m });
+      out.push({ sumber: g.s, kawasan: (PREFIX[g.s] || '') + g.k, kod, bil: i + 1, projek, kontraktor, nilai, siap, status, kemaskini, hari: selesai ? null : h, ...m });
     }));
     return out;
   }
@@ -230,7 +217,8 @@
     const groups = [];
     const byK = new Map();
     rows.forEach((r) => { if (!byK.has(r.kawasan)) { const g = { kawasan: r.kawasan, sumber: r.sumber, BM: 0, DP: 0, SS: 0, BATAL: 0, lewat: 0 }; byK.set(r.kawasan, g); groups.push(g); } const g = byK.get(r.kawasan); g[r.status]++; if (r.lewat) g.lewat++; });
-    groups.sort((a, b) => a.sumber.localeCompare(b.sumber) || a.kawasan.localeCompare(b.kawasan));
+    const ORD = { ADUN: 0, Parlimen: 1, KSP: 2, Negeri: 3 };
+    groups.sort((a, b) => ORD[a.sumber] - ORD[b.sumber] || a.kawasan.localeCompare(b.kawasan, 'ms', { numeric: true }));
     const NS = 'http://www.w3.org/2000/svg';
     const W = box.clientWidth || 600, rowH = 24, top = 4, right = 60;
     const svg = document.createElementNS(NS, 'svg');
@@ -261,8 +249,17 @@
   }
 
   let pieMode = 'bil';
-  function pie() { PIE_SUMBER.forEach(pieOne); }
-  const PIE_SUMBER = ['ADUN', 'Parlimen'];
+  const PIE_SUMBER = [['ADUN', 'ADUN (Kategori B)'], ['Parlimen', 'Parlimen (ICU)'], ['KSP', 'KSP (KitaSelangor Penyayang)'], ['Negeri', 'Peruntukan Kerajaan Negeri']];
+  function pie() {
+    const host = $('pie-split');
+    if (!host.childElementCount) PIE_SUMBER.forEach(([s, label]) => {
+      if (!rows.some((r) => r.sumber === s)) return;
+      const part = el('div', 'pie-part'); part.appendChild(el('h3', '', label));
+      const wrap = el('div', 'pie-wrap'); const pd = el('div', 'pie'); pd.id = 'pai-' + s; const ul = el('ul', 'pie-legend'); ul.id = 'pai-legend-' + s;
+      wrap.append(pd, ul); part.appendChild(wrap); host.appendChild(part);
+    });
+    PIE_SUMBER.forEach(([s]) => { if ($('pai-' + s)) pieOne(s); });
+  }
   function pieOne(sumber) {
     const NS = 'http://www.w3.org/2000/svg';
     const box = $('pai-' + sumber), leg = $('pai-legend-' + sumber);
@@ -293,7 +290,7 @@
     const t2 = document.createElementNS(NS, 'text'); t2.setAttribute('x', cx); t2.setAttribute('y', cy + 20); t2.setAttribute('text-anchor', 'middle'); t2.setAttribute('class', 'c2');
     t2.textContent = pieMode === 'bil' ? 'projek' : 'RM (juta)';
     svg.append(t1, t2);
-    parts.filter((p) => p.v || p.s !== 'BATAL').forEach((p) => {
+    parts.filter((p) => p.v).forEach((p) => {
       const li = el('li'); const sw = el('i', 'sw'); sw.style.background = p.color;
       li.append(sw, el('span', '', p.label), el('span', 'v', pieMode === 'bil' ? String(p.v) : 'RM ' + fmt0.format(p.v)),
         el('span', 'p', `${(p.v / total * 100).toFixed(1)}%`));
@@ -306,7 +303,7 @@
     const m = new Map();
     rows.filter((r) => r.kontraktor).forEach((r) => { if (!m.has(r.kontraktor)) m.set(r.kontraktor, []); m.get(r.kontraktor).push(r); });
     [...m].filter(([, ps]) => ps.length > 1).map(([k, ps]) => ({
-      k, n: ps.length, l: ps.filter((p) => p.lewat).length, kw: [...new Set(ps.map((p) => p.kawasan.split(' ')[0]))].join(', '),
+      k, n: ps.length, l: ps.filter((p) => p.lewat).length, kw: [...new Set(ps.map((p) => p.kod))].join(', '),
     })).sort((a, b) => b.l - a.l || b.n - a.n || a.k.localeCompare(b.k)).forEach((r) => {
       const tr = el('tr');
       tr.append(el('td', '', r.k), el('td', 'r', String(r.n)), el('td', 'r' + (r.l ? ' late' : ''), String(r.l)), el('td', '', r.kw));
