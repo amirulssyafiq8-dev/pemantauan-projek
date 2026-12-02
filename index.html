@@ -131,6 +131,9 @@
         <option value="">Semua peruntukan</option><option value="ADUN">ADUN (Kategori B)</option><option value="Parlimen">Parlimen (ICU)</option><option value="KSP">KSP</option><option value="Negeri">Kerajaan Negeri</option>
       </select>
       <select id="f-kawasan" aria-label="Kawasan"><option value="">Semua kawasan</option></select>
+      <select id="f-status" aria-label="Status projek">
+        <option value="">Semua status</option><option value="BM">BM – Belum mula</option><option value="DP">DP – Dalam pelaksanaan</option><option value="SS">SS – Siap sepenuhnya</option><option value="BATAL">Batal</option>
+      </select>
       <select id="f-pantau" aria-label="Pantauan">
         <option value="">Semua projek</option><option value="perlu">Perlu tindakan</option><option value="lewat">Lewat tarikh siap</option>
         <option value="tamat14">Tamat dalam 14 hari</option><option value="risiko">Siap pada Disember</option>
@@ -173,7 +176,7 @@
   const fmt0 = new Intl.NumberFormat('en-MY', { maximumFractionDigits: 0 });
   const tarikh = (s) => s ? s.slice(8, 10) + '.' + s.slice(5, 7) + '.' + s.slice(0, 4) : '';
   const today = Date.parse(new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10));
-  const state = { sumber: '', kawasan: '', pantau: '', cari: '', sort: 'hari', dir: 1 };
+  const state = { sumber: '', kawasan: '', status: '', pantau: '', cari: '', sort: 'hari', dir: 1 };
   let rows = [];
 
   function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
@@ -315,6 +318,7 @@
     const c = state.cari.trim().toLowerCase();
     const vs = rows.filter((r) =>
       (!state.sumber || r.sumber === state.sumber) && (!state.kawasan || r.kawasan === state.kawasan) &&
+      (!state.status || r.status === state.status) &&
       (!state.pantau || (state.pantau === 'perlu' ? (r.lewat || r.tamat14 || r.basi || r.tiadaTarikh) : r[state.pantau])) &&
       (!c || [r.projek, r.kontraktor, r.kawasan].join(' ').toLowerCase().includes(c)));
     const k = state.sort, d = state.dir;
@@ -355,7 +359,7 @@
   function wire() {
     const ks = [...new Set(rows.map((r) => r.kawasan))].sort();
     ks.forEach((k) => $('f-kawasan').appendChild(new Option(k, k)));
-    [['f-sumber', 'sumber', 'change'], ['f-kawasan', 'kawasan', 'change'], ['f-pantau', 'pantau', 'change'], ['f-cari', 'cari', 'input']]
+    [['f-sumber', 'sumber', 'change'], ['f-kawasan', 'kawasan', 'change'], ['f-status', 'status', 'change'], ['f-pantau', 'pantau', 'change'], ['f-cari', 'cari', 'input']]
       .forEach(([id, key, ev]) => $(id).addEventListener(ev, (e) => { state[key] = e.target.value; table(); }));
     document.querySelectorAll('#senarai th button').forEach((b) => b.addEventListener('click', () => {
       if (state.sort === b.dataset.sort) state.dir = -state.dir; else { state.sort = b.dataset.sort; state.dir = b.dataset.sort === 'nilai' ? -1 : 1; }
