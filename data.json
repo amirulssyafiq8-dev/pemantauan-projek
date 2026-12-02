@@ -134,7 +134,11 @@
 ["Dewan Komuniti BBSB Fasa 3", "PJS Four Enterprise", 19200.0, "2026-12-11", "DP", "2026-10-06", ""],
 ["Lantai pejalan kaki SMK Bukit Gading", "AF Dream Enterprise", 40800.0, "2026-12-11", "SS", "2026-10-06", ""],
 ["Surau Ar-Razi, Bandar Pinggiran Subang U5", "Fizi Idaman Resources", 23883.0, "2026-12-11", "DP", "2026-10-06", ""],
-["Turap jalan Lorong Ustaz Roslan, Kg. Melayu Subang", "Acropora Resources", 84755.0, "2027-02-02", "BM", "2026-12-01", ""]]},
+["Turap jalan Lorong Ustaz Roslan, Kg. Melayu Subang", "Acropora Resources", 84755.0, "2027-02-02", "BM", "2026-12-01", ""],
+["Bumbung laluan lobi Pangsapuri Vista Damansara", "", 50000.0, "", "BM", "2026-11-24", ""],
+["Taman permainan PKR Rampai Idaman, Prima Damansara", "", 50350.0, "", "BM", "2026-11-24", ""],
+["2 gelanggang hybrid (bola tampar & takraw) padang bola Sek. 7 Kota Damansara", "", 28600.0, "", "BM", "2026-11-24", ""],
+["Gelanggang hybrid (bola tampar & takraw) Pangsapuri Gugusan Matahari, Sek. 4 Kota Damansara", "", 26022.0, "", "BM", "2026-11-24", ""]]},
 {"k":"P108 Shah Alam","s":"Parlimen","p":[
 ["Turap jalan Blok 1–5 Pangsapuri PKNS 18/47", "Tamsir Construction", 50000.0, "2026-08-25", "SS", "2026-08-28", ""],
 ["Mihrab Surau Blok 4 Pusat Perniagaan Worldwide", "Tiong Man Construction", 50000.0, "2026-09-11", "SS", "2026-09-30", ""],
