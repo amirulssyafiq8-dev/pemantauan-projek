@@ -95,6 +95,7 @@
   .tile.bad .num { color: var(--red); }
   th { background: var(--yel-l); color: var(--fg); }
   .st.SS { background: var(--red); color: #fff; border-color: var(--red); } .st.DP { background: var(--yel); border-color: var(--yel); } .st.BM { background: #f6d2b3; border-color: #f6d2b3; }
+  .folds { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); align-items: start; }
   .fold summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
   .fold summary::-webkit-details-marker { display: none; }
   .fold summary::after { content: '▾'; margin-left: auto; color: var(--red); font-weight: 800; transition: transform .2s; }
@@ -102,7 +103,6 @@
   .fold[open] summary { margin-bottom: 12px; }
   .bars.compact { gap: 8px; }
   .bars.compact .trk { height: 12px; }
-  .bars.compact .nm small { display: inline; margin-left: 6px; }
   @media (max-width: 520px) {
     .bars.compact .bar-row { grid-template-columns: 1fr auto; row-gap: 4px; }
     .bars.compact .nm { font-size: 0.9rem; } .bars.compact .nm small { display: block; margin-left: 0; font-size: 0.75rem; }
@@ -133,10 +133,7 @@
     </div>
     <div class="big" id="big"></div>
   </section>
-  <details class="card fold" id="fold-negeri">
-    <summary><h2>Kerajaan Negeri ikut program</h2><span class="muted" id="negeri-ring"></span></summary>
-    <div class="bars compact" id="bars-negeri"></div>
-  </details>
+  <section class="folds" id="folds"></section>
   <p class="lead" id="lead">Memuatkan data…</p>
 
   <section class="tiles">
@@ -285,18 +282,27 @@
       if (pb) { const f2 = el('i', 'pbt'); f2.style.width = (pb / rs.length * 100).toFixed(1) + '%'; trk.appendChild(f2); }
       row.append(nm, trk, el('span', 'v', ss + ' siap')); host.appendChild(row);
     });
-    const hn = $('bars-negeri'); hn.replaceChildren();
-    const ng = new Map(); rows.filter((r) => r.sumber === 'Negeri').forEach((r) => { const k = r.kawasan.replace('Negeri · ', ''); if (!ng.has(k)) ng.set(k, []); ng.get(k).push(r); });
-    ng.forEach((rs, k) => {
-      const ss = rs.filter((r) => r.status === 'SS').length, nil = rs.reduce((a, r) => a + (r.nilai || 0), 0);
-      const row = el('div', 'bar-row'); const nm = el('div', 'nm', k);
-      nm.appendChild(el('small', '', rs.length + ' projek · RM ' + (nil >= 1e6 ? (nil / 1e6).toFixed(2) + ' juta' : fmt0.format(nil))));
-      const trk = el('div', 'trk'); const fill = el('i'); fill.style.width = (ss / rs.length * 100).toFixed(1) + '%'; trk.appendChild(fill);
-      row.append(nm, trk, el('span', 'v', ss + '/' + rs.length + ' siap')); hn.appendChild(row);
+    const FT = { Negeri: ['Kerajaan Negeri', 'program'], ADUN: ['Ahli Dewan Negeri', 'DUN'], Parlimen: ['Parlimen', 'kawasan'], KSP: ['KSP', 'DUN'] };
+    const folds = $('folds'); const wasOpen = new Set([...folds.querySelectorAll('details[open]')].map((d) => d.dataset.s)); folds.replaceChildren();
+    const wide = window.innerWidth > 720;
+    ['Negeri', 'ADUN', 'Parlimen', 'KSP'].forEach((s) => {
+      const all = rows.filter((r) => r.sumber === s); if (!all.length) return;
+      const ng = new Map(); all.forEach((r) => { const k = r.kawasan.replace(/^[^·]*· /, ''); if (!ng.has(k)) ng.set(k, []); ng.get(k).push(r); });
+      const det = el('details', 'card fold'); det.dataset.s = s;
+      if (wasOpen.has(s) || (wide && !folds.dataset.init)) det.open = true;
+      const sum = el('summary'); sum.append(el('h2', '', FT[s][0] + ' ikut ' + FT[s][1]), el('span', 'muted', ng.size + ' ' + FT[s][1] + ' · ' + all.filter((r) => r.status === 'SS').length + '/' + all.length + ' siap'));
+      const box = el('div', 'bars compact'); det.append(sum, box);
+      (s === 'Negeri' ? [...ng] : [...ng].sort((a, b) => a[0].localeCompare(b[0], 'ms', { numeric: true }))).forEach(([k, rs]) => {
+        const ss = rs.filter((r) => r.status === 'SS').length, pb = rs.filter((r) => r.pbt).length, nil = rs.reduce((a, r) => a + (r.nilai || 0), 0);
+        const row = el('div', 'bar-row'); const nm = el('div', 'nm', k);
+        nm.appendChild(el('small', '', rs.length + ' projek · RM ' + (nil >= 1e6 ? (nil / 1e6).toFixed(2) + ' juta' : fmt0.format(nil)) + (pb ? ' · ' + pb + ' PBT' : '')));
+        const trk = el('div', 'trk'); const fill = el('i'); fill.style.width = (ss / rs.length * 100).toFixed(1) + '%'; trk.appendChild(fill);
+        if (pb) { const f2 = el('i', 'pbt'); f2.style.width = (pb / rs.length * 100).toFixed(1) + '%'; trk.appendChild(f2); }
+        row.append(nm, trk, el('span', 'v', ss + '/' + rs.length + ' siap')); box.appendChild(row);
+      });
+      folds.appendChild(det);
     });
-    const nAll = rows.filter((r) => r.sumber === 'Negeri');
-    $('negeri-ring').textContent = ng.size + ' program · ' + nAll.filter((r) => r.status === 'SS').length + '/' + nAll.length + ' siap';
-    if (window.innerWidth > 720) $('fold-negeri').open = true;
+    folds.dataset.init = '1';
     const tot = rows.length, ss = rows.filter((r) => r.status === 'SS').length, pct = Math.round(ss / tot * 100);
     const NS = 'http://www.w3.org/2000/svg', big = $('big'); big.replaceChildren();
     const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 120 120');
