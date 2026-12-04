@@ -79,12 +79,12 @@
   .hero { display: grid; gap: 14px; grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr); }
   @media (max-width: 720px) { .hero { grid-template-columns: 1fr; } }
   .bars { display: grid; gap: 12px; }
-  .bar-row { display: grid; grid-template-columns: 150px 1fr auto; gap: 12px; align-items: center; }
+  .bar-row { display: grid; grid-template-columns: 190px 1fr 92px; gap: 12px; align-items: center; }
   @media (max-width: 520px) { .bar-row { grid-template-columns: 1fr auto; } .bar-row .trk { grid-column: 1 / -1; grid-row: 2; } }
   .bar-row .nm { font-weight: 700; line-height: 1.2; } .bar-row .nm small { display: block; font-weight: 400; color: var(--muted); }
   .trk { height: 22px; background: var(--yel); border-radius: 3px; overflow: hidden; }
   .trk i { display: block; height: 100%; background: var(--red); }
-  .bar-row .v { font-weight: 800; color: var(--red); white-space: nowrap; }
+  .bar-row .v { text-align: right; font-weight: 800; color: var(--red); white-space: nowrap; }
   .big { background: var(--red); color: #fff; border-radius: 14px; padding: 20px; display: grid; justify-items: center; align-content: center; gap: 10px; text-align: center; }
   .big svg { width: min(170px, 50vw); height: auto; }
   .big p { font-weight: 700; }
@@ -116,6 +116,11 @@
       <div class="bars" id="bars"></div>
     </div>
     <div class="big" id="big"></div>
+  </section>
+  <section class="card">
+    <h2>Peruntukan Kerajaan Negeri ikut program</h2>
+    <div class="legend"><span><i class="sw" style="background:var(--red)"></i>Siap sepenuhnya</span><span><i class="sw" style="background:var(--yel)"></i>Belum siap</span></div>
+    <div class="bars" id="bars-negeri"></div>
   </section>
   <p class="lead" id="lead">Memuatkan data…</p>
 
@@ -261,6 +266,15 @@
       const row = el('div', 'bar-row'); const nm = el('div', 'nm', L[s]); nm.appendChild(el('small', '', rs.length + ' projek'));
       const trk = el('div', 'trk'); const fill = el('i'); fill.style.width = (ss / rs.length * 100).toFixed(1) + '%'; trk.appendChild(fill);
       row.append(nm, trk, el('span', 'v', ss + ' siap')); host.appendChild(row);
+    });
+    const hn = $('bars-negeri'); hn.replaceChildren();
+    const ng = new Map(); rows.filter((r) => r.sumber === 'Negeri').forEach((r) => { const k = r.kawasan.replace('Negeri · ', ''); if (!ng.has(k)) ng.set(k, []); ng.get(k).push(r); });
+    ng.forEach((rs, k) => {
+      const ss = rs.filter((r) => r.status === 'SS').length, nil = rs.reduce((a, r) => a + (r.nilai || 0), 0);
+      const row = el('div', 'bar-row'); const nm = el('div', 'nm', k);
+      nm.appendChild(el('small', '', rs.length + ' projek · RM ' + (nil >= 1e6 ? (nil / 1e6).toFixed(2) + ' juta' : fmt0.format(nil))));
+      const trk = el('div', 'trk'); const fill = el('i'); fill.style.width = (ss / rs.length * 100).toFixed(1) + '%'; trk.appendChild(fill);
+      row.append(nm, trk, el('span', 'v', ss + '/' + rs.length + ' siap')); hn.appendChild(row);
     });
     const tot = rows.length, ss = rows.filter((r) => r.status === 'SS').length, pct = Math.round(ss / tot * 100);
     const NS = 'http://www.w3.org/2000/svg', big = $('big'); big.replaceChildren();
