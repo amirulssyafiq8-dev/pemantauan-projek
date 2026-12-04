@@ -110,7 +110,24 @@
     .bars.compact .trk { height: 8px; }
     h2 { font-size: 0.95rem; }
   }
+  .cta { display: inline-block; margin-top: 8px; background: var(--red); color: #fff; font-weight: 800; padding: 8px 14px; border-radius: 10px; text-decoration: none; font-size: 0.85rem; }
+  .feed { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+  .fi { display: grid; grid-template-columns: 72px 1fr; gap: 10px; align-items: start; font-size: 0.85rem; }
+  .fi .th { width: 72px; height: 60px; border-radius: 8px; background: var(--yel-l); object-fit: cover; display: block; }
+  .fi b { display: block; line-height: 1.25; } .fi .m { color: var(--muted); font-size: 0.78rem; }
+  .camb { font: inherit; font-size: 0.75rem; font-weight: 700; margin-left: 6px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--red); background: #fff; color: var(--red); cursor: pointer; white-space: nowrap; }
+  tr.galeri td { background: #fff7ea; }
+  .tl { display: flex; gap: 10px; overflow-x: auto; padding: 6px 0; }
+  .tl figure { margin: 0; flex: 0 0 auto; width: 150px; font-size: 0.75rem; color: var(--muted); }
+  .tl img { width: 150px; height: 112px; object-fit: cover; border-radius: 8px; display: block; background: var(--yel-l); }
+  .tl figcaption b { color: var(--fg); }
+  .pct { font-size: 0.72rem; font-weight: 700; margin-left: 4px; color: var(--muted); }
 </style>
+<meta name="theme-color" content="#c8102e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script src="config.js"></script>
 </head>
 <body>
 <main class="wrap">
@@ -121,7 +138,7 @@
         <h1>Unit Pembangunan Fizikal</h1>
         <p class="muted">Status projek sehingga <b id="tarikh">—</b></p>
       </div>
-      <p class="imbas"><b>PEMANTAUAN PROJEK SECARA LANGSUNG</b><br>Daerah Petaling 2026 · bit.ly/pantau-petaling</p>
+      <p class="imbas"><b>PEMANTAUAN PROJEK SECARA LANGSUNG</b><br>Daerah Petaling 2026 · bit.ly/pantau-petaling<br><a class="cta" id="cta-pj" href="kemaskini.html" hidden>Kemas kini projek (PJ) →</a></p>
     </div>
   </header>
 
@@ -132,6 +149,10 @@
       <div class="bars" id="bars"></div>
     </div>
     <div class="big" id="big"></div>
+  </section>
+  <section class="card" id="feed-box" hidden>
+    <h2>Kemas kini terkini dari PJ</h2>
+    <div class="feed" id="feed"></div>
   </section>
   <section class="folds" id="folds"></section>
   <p class="lead" id="lead">Memuatkan data…</p>
@@ -233,6 +254,49 @@
   const today = Date.parse(new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10));
   const state = { sumber: '', kawasan: '', status: '', pantau: '', cari: '', sort: 'hari', dir: 1 };
   let rows = [];
+  let UPD = new Map(), FEED = [];
+  const API = window.PANTAU_API;
+  const THUMB = (id, w) => 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w' + (w || 400);
+  const terbuka = new Set();
+
+  /** Gabung kemas kini PJ (terkini menang) ke atas data.json. */
+  function gabung(data, list) {
+    UPD = new Map(); FEED = [];
+    list.slice().sort((a, b) => String(a.t).localeCompare(String(b.t))).forEach((u) => {
+      const m = UPD.get(u.id) || { galeri: [] };
+      m.st = u.st; m.t = u.t; m.pj = u.pj;
+      if (u.pct !== null && u.pct !== undefined && u.pct !== '') m.pct = Number(u.pct);
+      if (u.siap) m.siap = u.siap;
+      if (u.nota) m.nota = u.nota;
+      (u.img || []).forEach((im) => m.galeri.push({ id: im, t: u.t, pct: u.pct, pj: u.pj, nota: u.nota }));
+      UPD.set(u.id, m);
+    });
+    data.kawasan.forEach((g) => g.p.forEach((p) => {
+      const m = UPD.get(g.s + '|' + g.k + '|' + p[0]); if (!m) return;
+      const hari = String(m.t).slice(0, 10);
+      if (p[5] && hari < p[5]) return;
+      p[4] = m.st; if (m.siap) p[3] = m.siap; p[5] = hari;
+    }));
+    FEED = list.slice().sort((a, b) => String(b.t).localeCompare(String(a.t))).slice(0, 6);
+    return data;
+  }
+
+  function feed() {
+    const box = $('feed'); box.replaceChildren();
+    $('feed-box').hidden = !FEED.length;
+    const byId = new Map(rows.map((r) => [r.id, r]));
+    FEED.forEach((u) => {
+      const r = byId.get(u.id); if (!r) return;
+      const d = el('div', 'fi');
+      if (u.img && u.img.length) { const im = el('img', 'th'); im.src = THUMB(u.img[0], 200); im.alt = 'Gambar ' + r.projek; im.loading = 'lazy'; d.appendChild(im); } else d.appendChild(el('div', 'th'));
+      const t = el('div'); t.appendChild(el('b', '', r.projek));
+      const w = new Date(u.t); const bila = isNaN(w) ? '' : w.toLocaleString('ms-MY', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kuala_Lumpur' });
+      t.appendChild(el('div', 'm', `${r.kawasan} · ${u.st === 'BATAL' ? 'Batal' : u.st}${u.pct !== null && u.pct !== '' && u.pct !== undefined ? ' ' + u.pct + '%' : ''}`));
+      t.appendChild(el('div', 'm', `${u.pj} · ${bila}`));
+      if (u.nota) t.appendChild(el('div', '', u.nota));
+      d.appendChild(t); box.appendChild(d);
+    });
+  }
 
   function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
 
@@ -253,7 +317,8 @@
         basi: !selesai && (sejak === null || sejak > 30),
         tiadaTarikh: !selesai && !siap,
       };
-      out.push({ pbt: status === 'PBT', sumber: g.s, kawasan: (PREFIX[g.s] || '') + g.k, kod, bil: i + 1, projek, kontraktor, nilai, siap, status, kemaskini, hari: selesai ? null : h, ...m });
+      const id = g.s + '|' + g.k + '|' + projek; const up = UPD.get(id) || {};
+      out.push({ id, pct: up.pct ?? null, nota: up.nota || '', galeri: up.galeri || [], pj: up.pj || '', pbt: status === 'PBT', sumber: g.s, kawasan: (PREFIX[g.s] || '') + g.k, kod, bil: i + 1, projek, kontraktor, nilai, siap, status, kemaskini, hari: selesai ? null : h, ...m });
     }));
     return out;
   }
@@ -438,15 +503,30 @@
     vs.forEach((r) => {
       const tr = el('tr');
       const st = el('td'); st.appendChild(el('span', 'st ' + r.status, r.status === 'BATAL' ? 'Batal' : r.status === 'PBT' ? 'PBT' : r.status));
+      if (r.pct !== null && r.status === 'DP') st.appendChild(el('span', 'pct', r.pct + '%'));
+      const pj = el('td', 'proj', r.projek);
+      if (r.galeri.length) { const b = el('button', 'camb', '📷 ' + r.galeri.length); b.type = 'button'; b.setAttribute('aria-expanded', String(terbuka.has(r.id))); b.addEventListener('click', () => { terbuka.has(r.id) ? terbuka.delete(r.id) : terbuka.add(r.id); table(); }); pj.appendChild(b); }
       const pc = el('td');
       [[r.lewat, 'Lewat', 'bad'], [r.tamat14, 'Tamat 14 hari', 'warn'], [r.risiko, 'Siap Disember', 'warn'], [r.basi, 'Tiada kemas kini', 'mute'], [r.tiadaTarikh, 'Belum ada tarikh', 'mute']]
         .forEach(([on, t, cl]) => { if (on) pc.appendChild(el('span', 'pill ' + cl, t)); });
       tr.append(
-        el('td', 'nw', r.kawasan), el('td', 'r', String(r.bil)), el('td', 'proj', r.projek), el('td', 'hide-n', r.kontraktor),
+        el('td', 'nw', r.kawasan), el('td', 'r', String(r.bil)), pj, el('td', 'hide-n', r.kontraktor),
         el('td', 'r', r.nilai ? fmt2.format(r.nilai) : ''), el('td', 'nw', tarikh(r.siap)), st,
         el('td', 'r' + (r.lewat ? ' late' : r.tamat14 ? ' soon' : ''), r.hari === null ? '' : String(r.hari)),
         el('td', 'nw hide-n', tarikh(r.kemaskini)), pc);
       tb.appendChild(tr);
+      if (terbuka.has(r.id) && r.galeri.length) {
+        const gr = el('tr', 'galeri'), td = el('td'); td.colSpan = 10;
+        const tl = el('div', 'tl');
+        r.galeri.slice().reverse().forEach((g) => {
+          const f = el('figure'), a = el('a'); a.href = 'https://drive.google.com/file/d/' + encodeURIComponent(g.id) + '/view'; a.target = '_blank'; a.rel = 'noopener';
+          const im = el('img'); im.src = THUMB(g.id, 400); im.alt = 'Gambar tapak ' + r.projek; im.loading = 'lazy'; a.appendChild(im);
+          const cap = el('figcaption'); cap.appendChild(el('b', '', tarikh(String(g.t).slice(0, 10)) + (g.pct !== null && g.pct !== '' && g.pct !== undefined ? ' · ' + g.pct + '%' : '')));
+          cap.appendChild(el('div', '', g.pj + (g.nota ? ' — ' + g.nota : '')));
+          f.append(a, cap); tl.appendChild(f);
+        });
+        td.appendChild(tl); gr.appendChild(td); tb.appendChild(gr);
+      }
     });
     document.querySelectorAll('#senarai th').forEach((th) => {
       const b = th.querySelector('button'); if (!b) return;
@@ -472,11 +552,25 @@
     window.addEventListener('resize', () => { if (window.innerWidth !== w) { w = window.innerWidth; chart(); } });
   }
 
-  fetch('data.json', { cache: 'no-cache' }).then((r) => r.json()).then((data) => {
-    $('tarikh').textContent = tarikh(data.dikemaskini);
+  let asal = null, wired = false;
+  function lukis(list) {
+    const data = gabung(JSON.parse(JSON.stringify(asal)), list || []);
     rows = prepare(data);
-    summary(); hero(); pie(); chart(); kontraktor(); wire(); table();
+    const terkini = [...UPD.values()].map((m) => String(m.t).slice(0, 10)).concat(data.dikemaskini).sort().pop();
+    $('tarikh').textContent = tarikh(terkini);
+    summary(); hero(); pie(); chart(); kontraktor(); feed();
+    if (!wired) { wire(); wired = true; }
+    table();
+  }
+  fetch('data.json', { cache: 'no-cache' }).then((r) => r.json()).then((data) => {
+    asal = data; lukis([]);
+    if (API) {
+      $('cta-pj').hidden = false;
+      fetch(API + (API.includes('?') ? '&' : '?') + 'action=list', { cache: 'no-store' }).then((r) => r.json())
+        .then((j) => { if (j && j.ok && j.kemaskini.length) lukis(j.kemaskini); }).catch(() => {});
+    }
   }).catch(() => { $('lead').textContent = 'Data tidak dapat dimuatkan. Cuba muat semula halaman.'; });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
 </script>
 </body>
