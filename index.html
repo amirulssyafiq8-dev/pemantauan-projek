@@ -9,7 +9,7 @@
   :root {
     --bg: #f5ebdc; --panel: #fffaf2; --fg: #2a2a33; --muted: #6e6559; --line: #e8dac4;
     --red: #c8102e; --red-d: #a50e25; --yel: #f8d66d; --yel-l: #fbe7a6;
-    --bad: #c8102e; --warn: #a8650a; --c-bm: #e08a3c; --c-dp: #f2c94c; --c-ss: #c8102e; --c-batal: #c9bba5;
+    --bad: #c8102e; --warn: #a8650a; --c-bm: #e08a3c; --c-dp: #f2c94c; --c-ss: #c8102e; --c-batal: #c9bba5; --c-pbt: #8c7b6b;
     color-scheme: light;
   }
   * { box-sizing: border-box; }
@@ -83,7 +83,8 @@
   @media (max-width: 520px) { .bar-row { grid-template-columns: 1fr auto; } .bar-row .trk { grid-column: 1 / -1; grid-row: 2; } }
   .bar-row .nm { font-weight: 700; line-height: 1.2; } .bar-row .nm small { display: block; font-weight: 400; color: var(--muted); }
   .trk { height: 22px; background: var(--yel); border-radius: 3px; overflow: hidden; }
-  .trk i { display: block; height: 100%; background: var(--red); }
+  .trk { display: flex; } .trk i { display: block; height: 100%; background: var(--red); } .trk i.pbt { background: var(--c-pbt); margin-left: auto; }
+  .big small { opacity: .85; }
   .bar-row .v { text-align: right; font-weight: 800; color: var(--red); white-space: nowrap; }
   .big { background: var(--red); color: #fff; border-radius: 14px; padding: 20px; display: grid; justify-items: center; align-content: center; gap: 10px; text-align: center; }
   .big svg { width: min(170px, 50vw); height: auto; }
@@ -112,7 +113,7 @@
   <section class="hero">
     <div class="card">
       <h2>Status projek mengikut sumber peruntukan</h2>
-      <div class="legend"><span><i class="sw" style="background:var(--red)"></i>Siap sepenuhnya</span><span><i class="sw" style="background:var(--yel)"></i>Belum siap</span></div>
+      <div class="legend"><span><i class="sw" style="background:var(--red)"></i>Siap sepenuhnya</span><span><i class="sw" style="background:var(--yel)"></i>Belum siap</span><span><i class="sw" style="background:var(--c-pbt)"></i>Dilaksana PBT</span></div>
       <div class="bars" id="bars"></div>
     </div>
     <div class="big" id="big"></div>
@@ -161,6 +162,7 @@
         <span><i class="sw" style="background:var(--c-dp)"></i>DP</span>
         <span><i class="sw" style="background:var(--c-ss)"></i>SS</span>
         <span><i class="sw" style="background:var(--c-batal)"></i>Batal</span>
+        <span><i class="sw" style="background:var(--c-pbt)"></i>Dilaksana PBT</span>
       </div>
       <div class="chart" id="carta"></div>
     </section>
@@ -174,7 +176,7 @@
       </select>
       <select id="f-kawasan" aria-label="Kawasan"><option value="">Semua kawasan</option></select>
       <select id="f-status" aria-label="Status projek">
-        <option value="">Semua status</option><option value="BM">BM – Belum mula</option><option value="DP">DP – Dalam pelaksanaan</option><option value="SS">SS – Siap sepenuhnya</option><option value="BATAL">Batal</option>
+        <option value="">Semua status</option><option value="BM">BM – Belum mula</option><option value="DP">DP – Dalam pelaksanaan</option><option value="SS">SS – Siap sepenuhnya</option><option value="BATAL">Batal</option><option value="PBT">Dilaksana PBT</option>
       </select>
       <select id="f-pantau" aria-label="Pantauan">
         <option value="">Semua projek</option><option value="perlu">Perlu tindakan</option><option value="lewat">Lewat tarikh siap</option>
@@ -205,7 +207,7 @@
 
   <details class="card">
     <summary>Takrif pantauan</summary>
-    <p class="muted small"><b>BM</b>: belum mula. <b>DP</b>: dalam pelaksanaan. <b>SS</b>: siap sepenuhnya. <b>Lewat</b>: tarikh siap dah lepas tetapi status masih BM atau DP. <b>Tamat 14 hari</b>: tarikh siap dalam 14 hari akan datang. <b>Siap Disember</b>: tarikh siap jatuh dalam bulan Disember, berisiko bayaran terbawa ke tahun depan. <b>Tiada kemas kini</b>: kemas kini terakhir lebih 30 hari lalu, atau tiada tarikh langsung. <b>Belum ada tarikh</b>: projek tanpa tarikh siap. Projek SS dan Batal tidak dipantau.</p>
+    <p class="muted small"><b>BM</b>: belum mula. <b>DP</b>: dalam pelaksanaan. <b>SS</b>: siap sepenuhnya. <b>Lewat</b>: tarikh siap dah lepas tetapi status masih BM atau DP. <b>Tamat 14 hari</b>: tarikh siap dalam 14 hari akan datang. <b>Siap Disember</b>: tarikh siap jatuh dalam bulan Disember, berisiko bayaran terbawa ke tahun depan. <b>Tiada kemas kini</b>: kemas kini terakhir lebih 30 hari lalu, atau tiada tarikh langsung. <b>Belum ada tarikh</b>: projek tanpa tarikh siap. <b>Dilaksana PBT</b>: projek KSP yang dilaksanakan oleh PBT (MBPJ, MBSJ, MBSA), bukan PDT; dikira dalam jumlah projek tetapi tidak dipantau. Projek SS, Batal dan PBT tidak dipantau.</p>
   </details>
 
   <footer>Unit Pembangunan Fizikal, Pejabat Daerah dan Tanah Petaling.</footer>
@@ -227,9 +229,10 @@
     const out = [];
     const PREFIX = { KSP: 'KSP · ', Negeri: 'Negeri · ' };
     data.kawasan.forEach((g) => g.p.forEach((p, i) => {
-      const [projek, kontraktor, nilai, siap, status, kemaskini] = p;
+      const [projek, kontraktor0, nilai, siap, status, kemaskini, , agensi] = p;
+      const kontraktor = status === 'PBT' ? 'Dilaksana ' + (agensi || 'PBT') : kontraktor0;
       const kod = g.s === 'Negeri' ? 'Negeri' : (g.s === 'KSP' ? 'KSP ' : '') + g.k.split(' ')[0];
-      const selesai = status === 'SS' || status === 'BATAL';
+      const selesai = status === 'SS' || status === 'BATAL' || status === 'PBT';
       const h = siap ? Math.round((Date.parse(siap) - today) / 864e5) : null;
       const sejak = kemaskini ? Math.round((today - Date.parse(kemaskini)) / 864e5) : null;
       const m = {
@@ -239,7 +242,7 @@
         basi: !selesai && (sejak === null || sejak > 30),
         tiadaTarikh: !selesai && !siap,
       };
-      out.push({ sumber: g.s, kawasan: (PREFIX[g.s] || '') + g.k, kod, bil: i + 1, projek, kontraktor, nilai, siap, status, kemaskini, hari: selesai ? null : h, ...m });
+      out.push({ pbt: status === 'PBT', sumber: g.s, kawasan: (PREFIX[g.s] || '') + g.k, kod, bil: i + 1, projek, kontraktor, nilai, siap, status, kemaskini, hari: selesai ? null : h, ...m });
     }));
     return out;
   }
@@ -262,9 +265,10 @@
     const host = $('bars'); host.replaceChildren();
     ['Negeri', 'ADUN', 'Parlimen', 'KSP'].forEach((s) => {
       const rs = rows.filter((r) => r.sumber === s); if (!rs.length) return;
-      const ss = rs.filter((r) => r.status === 'SS').length;
-      const row = el('div', 'bar-row'); const nm = el('div', 'nm', L[s]); nm.appendChild(el('small', '', rs.length + ' projek'));
+      const ss = rs.filter((r) => r.status === 'SS').length, pb = rs.filter((r) => r.pbt).length;
+      const row = el('div', 'bar-row'); const nm = el('div', 'nm', L[s]); nm.appendChild(el('small', '', rs.length + ' projek' + (pb ? ' · ' + pb + ' oleh PBT' : '')));
       const trk = el('div', 'trk'); const fill = el('i'); fill.style.width = (ss / rs.length * 100).toFixed(1) + '%'; trk.appendChild(fill);
+      if (pb) { const f2 = el('i', 'pbt'); f2.style.width = (pb / rs.length * 100).toFixed(1) + '%'; trk.appendChild(f2); }
       row.append(nm, trk, el('span', 'v', ss + ' siap')); host.appendChild(row);
     });
     const hn = $('bars-negeri'); hn.replaceChildren();
@@ -281,14 +285,16 @@
     const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 120 120');
     const C = 2 * Math.PI * 50;
     svg.innerHTML = `<circle cx="60" cy="60" r="50" fill="none" stroke="#7d0a1c" stroke-width="13"/><circle cx="60" cy="60" r="50" fill="none" stroke="#f8d66d" stroke-width="13" stroke-dasharray="${C * pct / 100} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="70" text-anchor="middle" fill="#fff" font-size="30" font-weight="800">${pct}%</text>`;
+    const npb = rows.filter((r) => r.pbt).length;
     big.append(svg, el('p', '', `${ss} daripada ${tot} projek siap sepenuhnya`));
+    if (npb) big.appendChild(el('small', '', `Termasuk ${npb} projek KSP yang dilaksana PBT`));
   }
 
   function chart() {
     const box = $('carta'); box.replaceChildren();
     const groups = [];
     const byK = new Map();
-    rows.forEach((r) => { if (!byK.has(r.kawasan)) { const g = { kawasan: r.kawasan, sumber: r.sumber, BM: 0, DP: 0, SS: 0, BATAL: 0, lewat: 0 }; byK.set(r.kawasan, g); groups.push(g); } const g = byK.get(r.kawasan); g[r.status]++; if (r.lewat) g.lewat++; });
+    rows.forEach((r) => { if (!byK.has(r.kawasan)) { const g = { kawasan: r.kawasan, sumber: r.sumber, BM: 0, DP: 0, SS: 0, BATAL: 0, PBT: 0, lewat: 0 }; byK.set(r.kawasan, g); groups.push(g); } const g = byK.get(r.kawasan); g[r.status]++; if (r.lewat) g.lewat++; });
     const ORD = { ADUN: 0, Parlimen: 1, KSP: 2, Negeri: 3 };
     groups.sort((a, b) => ORD[a.sumber] - ORD[b.sumber] || a.kawasan.localeCompare(b.kawasan, 'ms', { numeric: true }));
     const NS = 'http://www.w3.org/2000/svg';
@@ -300,20 +306,20 @@
     left = Math.min(Math.ceil(left) + 10, W * 0.58);
     const H = top + groups.length * rowH + 20;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
-    const max = Math.max(1, ...groups.map((g) => g.BM + g.DP + g.SS + g.BATAL));
+    const max = Math.max(1, ...groups.map((g) => g.BM + g.DP + g.SS + g.BATAL + g.PBT));
     const x = (v) => left + (v / max) * (W - right - left);
     const mk = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; svg.appendChild(e); return e; };
     const step = max > 20 ? 10 : 5;
     for (let t = 0; t <= max; t += step) { mk('line', { x1: x(t), x2: x(t), y1: top, y2: top + groups.length * rowH, stroke: 'var(--line)' }); mk('text', { x: x(t), y: H - 4, 'text-anchor': 'middle', class: 'ax' }, t); }
-    const colors = { BM: 'var(--c-bm)', DP: 'var(--c-dp)', SS: 'var(--c-ss)', BATAL: 'var(--c-batal)' };
+    const colors = { BM: 'var(--c-bm)', DP: 'var(--c-dp)', SS: 'var(--c-ss)', BATAL: 'var(--c-batal)', PBT: 'var(--c-pbt)' };
     groups.forEach((g, i) => {
       const y = top + i * rowH, bh = rowH - 8;
       mk('text', { x: left - 8, y: y + rowH / 2, dy: '0.35em', 'text-anchor': 'end' }, g.kawasan);
       let acc = 0;
-      ['BM', 'DP', 'SS', 'BATAL'].forEach((s) => {
+      ['BM', 'DP', 'SS', 'BATAL', 'PBT'].forEach((s) => {
         if (!g[s]) return;
         const r = mk('rect', { x: x(acc) + (acc ? 1 : 0), y: y + 4, width: Math.max(0, x(acc + g[s]) - x(acc) - (acc ? 1 : 0)), height: bh, rx: 2, fill: colors[s] });
-        const tt = document.createElementNS(NS, 'title'); tt.textContent = `${g.kawasan} · ${s === 'BATAL' ? 'Batal' : s}: ${g[s]}`; r.appendChild(tt);
+        const tt = document.createElementNS(NS, 'title'); tt.textContent = `${g.kawasan} · ${s === 'BATAL' ? 'Batal' : s === 'PBT' ? 'Dilaksana PBT' : s}: ${g[s]}`; r.appendChild(tt);
         acc += g[s];
       });
       if (g.lewat) mk('text', { x: x(acc) + 6, y: y + rowH / 2, dy: '0.35em', class: 'late' }, g.lewat + ' lewat');
@@ -337,7 +343,7 @@
     const box = $('pai-' + sumber), leg = $('pai-legend-' + sumber);
     const rs = rows.filter((r) => r.sumber === sumber);
     box.replaceChildren(); leg.replaceChildren();
-    const defs = [['BM', 'Belum mula', 'var(--c-bm)'], ['DP', 'Dalam pelaksanaan', 'var(--c-dp)'], ['SS', 'Siap sepenuhnya', 'var(--c-ss)'], ['BATAL', 'Batal', 'var(--c-batal)']];
+    const defs = [['BM', 'Belum mula', 'var(--c-bm)'], ['DP', 'Dalam pelaksanaan', 'var(--c-dp)'], ['SS', 'Siap sepenuhnya', 'var(--c-ss)'], ['BATAL', 'Batal', 'var(--c-batal)'], ['PBT', 'Dilaksana PBT', 'var(--c-pbt)']];
     const val = (s) => pieMode === 'bil' ? rs.filter((r) => r.status === s).length : rs.filter((r) => r.status === s).reduce((a, r) => a + (r.nilai || 0), 0);
     const parts = defs.map(([s, label, color]) => ({ s, label, color, v: val(s) }));
     const total = parts.reduce((a, p) => a + p.v, 0) || 1;
@@ -408,7 +414,7 @@
     const tb = $('jadual'); tb.replaceChildren();
     vs.forEach((r) => {
       const tr = el('tr');
-      const st = el('td'); st.appendChild(el('span', 'st ' + r.status, r.status === 'BATAL' ? 'Batal' : r.status));
+      const st = el('td'); st.appendChild(el('span', 'st ' + r.status, r.status === 'BATAL' ? 'Batal' : r.status === 'PBT' ? 'PBT' : r.status));
       const pc = el('td');
       [[r.lewat, 'Lewat', 'bad'], [r.tamat14, 'Tamat 14 hari', 'warn'], [r.risiko, 'Siap Disember', 'warn'], [r.basi, 'Tiada kemas kini', 'mute'], [r.tiadaTarikh, 'Belum ada tarikh', 'mute']]
         .forEach(([on, t, cl]) => { if (on) pc.appendChild(el('span', 'pill ' + cl, t)); });

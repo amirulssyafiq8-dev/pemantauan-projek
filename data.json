@@ -167,6 +167,13 @@
 {"k":"P111 Kota Raja","s":"Parlimen","p":[
 ["Penghawa dingin & Smart TV Tabika Perpaduan Rimau Indah", "", 10000.0, "", "DP", "2026-12-03", ""],
 ["Peralatan & kelengkapan pejabat Kampung Baru Hicom", "", 30000.0, "", "DP", "2026-12-03", ""]]},
+{"k":"N28 Seri Kembangan","s":"KSP","p":[
+["Balai Masyarakat MBSJ SR 8 Serdang Raya", "", 49554.0, "", "PBT", "2026-12-04", "", "MBSJ"],
+["Balai Masyarakat MBSJ MPP Jalan Muhibbah 7", "", 36924.38, "", "PBT", "2026-12-04", "", "MBSJ"],
+["Lampu solar laluan pejalan kaki padang bola Jalan Indah 3, Taman Universiti Indah", "", 50000.0, "", "PBT", "2026-12-04", "", "MBSJ"],
+["Gelanggang bola keranjang Taman Rekreasi Jalan BS 5/4 Bukit Serdang", "", 34025.0, "", "PBT", "2026-12-04", "", "MBSJ"],
+["Gelanggang badminton Jalan SK 7/7 Seri Kembangan", "", 34954.0, "", "PBT", "2026-12-04", "", "MBSJ"],
+["Gelanggang bola keranjang taman permainan Jalan BS 5/18 Bukit Serdang", "", 43925.0, "", "PBT", "2026-12-04", "", "MBSJ"]]},
 {"k":"N29 Seri Serdang","s":"KSP","p":[
 ["Menggantikan Bumbung di Kantin Sekolah KAFA Manbaul Ulum, Seri Serdang", "Syarikat Ahmad Basri", 49977.0, "2026-10-29", "SS", "2026-11-30", ""],
 ["Membaikpulih di Sebahagian KAFA Intergrasi Nurul Saadah, Taman Puchong Utama", "Serdang Berjaya Trading", 22012.0, "", "SS", "2026-12-02", ""],
@@ -177,7 +184,12 @@
 ["Menaiktaraf Bumbung di Surau Al Yumni Dalam", "Asmy Vision Resources", 30000.0, "2026-11-12", "SS", "2026-11-24", ""],
 ["Menaiktaraf Bumbung di Surau Al Firdaus Taman Bukit Kinrara Dalam", "Cycle Global Resources", 50000.0, "2026-10-30", "SS", "2026-11-04", ""],
 ["Menaiktaraf Dataran Parkir di Masjid Al-Amin Taman Tenaga Dalam", "F & A Construction", 30000.0, "2026-11-12", "SS", "2026-11-24", ""],
-["Menaiktaraf Dataran Parkir di Surau Al-Ikhwan Dalam", "Pembinaan Helmy Enterprise", 30000.0, "2026-11-12", "SS", "2026-11-24", ""]]},
+["Menaiktaraf Dataran Parkir di Surau Al-Ikhwan Dalam", "Pembinaan Helmy Enterprise", 30000.0, "2026-11-12", "SS", "2026-11-24", ""],
+["Gelanggang badminton Jalan Perdana 4/2A", "", 30000.0, "", "PBT", "2026-12-04", "", "MBSJ"],
+["Lantai EPDM taman permainan Lake Edge", "", 50000.0, "", "PBT", "2026-12-04", "", "MBSJ"]]},
+{"k":"N31 Subang Jaya","s":"KSP","p":[
+["Pejalan kaki kemasan konkrit SS15/4D Subang Jaya", "", 200000.0, "", "PBT", "2026-12-04", "", "MBSJ"],
+["Laluan pejalan kaki & basikal Persiaran Jengka", "", 50000.0, "", "PBT", "2026-12-04", "", "MBSJ"]]},
 {"k":"N32 Seri Setia","s":"KSP","p":[
 ["Menambah Baik Surau As-Salam Apartment Damai", "Masri Amrasy Enterprise", 41600.0, "2026-11-23", "SS", "2026-12-01", ""],
 ["Membaikpulih Kerosakan dan Menaiktaraf Sebahagian Kemudahan Dewan Persatuan Penduduk Kampung Lindungan PJS 6", "S & M Damai Enterprise", 41600.0, "2026-11-12", "SS", "2026-11-24", ""],
@@ -192,13 +204,17 @@
 ["Menaiktaraf Sebahagian Pentas Dewan di SRA Kg Medan 2 PJS 2", "Az Villa Enterprise", 50000.0, "2026-11-12", "SS", "2026-11-16", ""],
 ["Menaiktaraf Dewan Orang Ramai di Pangsapuri Blok 11, Desa Mentari 3 PJS 2", "Dahliaadera Resources", 50000.0, "2026-11-12", "SS", "2026-12-01", ""]]},
 {"k":"N34 Bukit Gasing","s":"KSP","p":[
-["Menaiktaraf Kabin Komuniti Rukun Tetangga (KRT) di Seksyen 1B, Jalan Railway 1/2 Petaling Jaya", "Pembinaan Helmy Enterprise", 150000.0, "2026-11-26", "SS", "2026-12-03", ""]]},
+["Menaiktaraf Kabin Komuniti Rukun Tetangga (KRT) di Seksyen 1B, Jalan Railway 1/2 Petaling Jaya", "Pembinaan Helmy Enterprise", 150000.0, "2026-11-26", "SS", "2026-12-03", ""],
+["Laluan pejalan kaki mesra OKU kawasan komersial Sek. 5 & 8 PJ", "", 100000.0, "", "PBT", "2026-12-04", "", "MBPJ"]]},
 {"k":"N35 Kg Tunku","s":"KSP","p":[
-["Menggantikan Gutter, Menaiktaraf Loji Rawatan Kumbahan di Pangsapuri Taman Sea Park Jalan 21/13, Petaling Jaya", "Berjaya Canggih Enterprise", 180000.0, "2026-12-10", "DP", "2026-12-03", "Progres 80%, Jangka siap 10/12"]]},
+["Menggantikan Gutter, Menaiktaraf Loji Rawatan Kumbahan di Pangsapuri Taman Sea Park Jalan 21/13, Petaling Jaya", "Berjaya Canggih Enterprise", 180000.0, "2026-12-10", "DP", "2026-12-03", "Progres 80%, Jangka siap 10/12"],
+["Lantai gelanggang bola keranjang SS 1/19", "", 70000.0, "", "PBT", "2026-12-04", "", "MBPJ"]]},
 {"k":"N36 Bandar Utama","s":"KSP","p":[
 ["Dataran Kejat di Dalam Masjid Muhajideen, Damansara Utama", "Lizan Enterprise", 50000.0, "2026-11-18", "SS", "2026-12-01", ""],
 ["Menaiktaraf Dewan Balairaya Kampung Sungai Kayu Ara", "Oshu Enterprise", 50000.0, "2026-10-29", "SS", "2026-12-01", ""],
-["Membina Dinding Penghadang (hoarding Wall) di Tapak Tanah bawah Laluan TNB, Persiaran Tropicana Berhampiran Jalan BU11/1", "Akubina Construction", 30000.0, "2026-11-30", "SS", "2026-12-01", ""]]},
+["Membina Dinding Penghadang (hoarding Wall) di Tapak Tanah bawah Laluan TNB, Persiaran Tropicana Berhampiran Jalan BU11/1", "Akubina Construction", 30000.0, "2026-11-30", "SS", "2026-12-01", ""],
+["Alatan senaman SS 4B/6, SS 4D/14, SS 25/8, SS 25/28 & Bukit Mayang Emas", "", 50000.0, "", "PBT", "2026-12-04", "", "MBPJ"],
+["Gelanggang bola keranjang Sandy Park, SS 23/33 Damansara Jaya", "", 70000.0, "", "PBT", "2026-12-04", "", "MBPJ"]]},
 {"k":"N37 Bukit Lanjan","s":"KSP","p":[
 ["Menaiktaraf Surau Al-Ukhuwah di Flat Sri Cempaka Bandar Sri Damansara", "Syazim Enterprise", 25000.0, "2026-10-29", "SS", "2026-12-01", ""],
 ["Menurap Jalan dan Tapak Parkir Kereta di Flat Mahogani Sri Damansara", "S & M Damai Enterprise", 49000.0, "2026-10-29", "SS", "2026-12-01", ""],
@@ -218,17 +234,20 @@
 ["Memasang Bumbung bagi Kawasan Tambahan Surau untuk Kegunaan Ruang Tambahan Surau Ad-Deen, Seksyen 15 Shah Alam", "Mns Mekar Enterprise", 50000.0, "2026-11-12", "SS", "2026-11-30", ""],
 ["Menaiktaraf Dewan Komuniti Pangsapuri Sunway Kayangan Seksyen U9 Shah Alam", "Ratisya Enterprise", 50000.0, "2026-11-12", "SS", "2026-12-01", ""],
 ["Menaiktaraf Kawasan Permainan di Kawasan Lapang Jalan Cokmar 2L Taman Bukit Raja 1", "Raffan Megah Enterprise", 50000.0, "2026-11-26", "SS", "2026-11-30", ""],
-["Menaiktaraf Kabin Pengurusan JMB PPPN12156 di Jln Rajawali 6/6 Seksyen 6 Shah Alam", "Subur Julang Enterprise", 50000.0, "2026-11-12", "SS", "2026-11-30", ""]]},
+["Menaiktaraf Kabin Pengurusan JMB PPPN12156 di Jln Rajawali 6/6 Seksyen 6 Shah Alam", "Subur Julang Enterprise", 50000.0, "2026-11-12", "SS", "2026-11-30", ""],
+["Kabin pengurusan Persatuan Peniaga Pasar Sek. 16 Shah Alam", "", 50000.0, "", "PBT", "2026-12-04", "", "MBSA"]]},
 {"k":"N41 Batu Tiga","s":"KSP","p":[
 ["Baikpulih Dataran Sekolah Rendah Agama Irsyadiah Seksyen 17 Shah Alam", "Ratisya Enterprise", 50000.0, "2026-11-12", "SS", "2026-12-01", ""],
 ["Menaik Taraf Gelanggang Takraw Blok 8 ,19/3 Jalan Cangkul Seksyen 19", "Yanmai Resources", 30000.0, "2026-11-12", "SS", "2026-11-24", ""],
 ["Membaikpulih dan Kerja-Kerja Lain di Tadika KEMAS Seksyen 18 Barat", "Mariz Resources", 30000.0, "2026-11-12", "SS", "2026-11-24", ""],
-["Menaiktaraf Ruang Solat Wanita di Surau Alam Idaman Services Apartment Kampung Kebun Bunga Shah Alam", "Subur Julang Enterprise", 50000.0, "2026-11-12", "SS", "2026-12-01", ""]]},
+["Menaiktaraf Ruang Solat Wanita di Surau Alam Idaman Services Apartment Kampung Kebun Bunga Shah Alam", "Subur Julang Enterprise", 50000.0, "2026-11-12", "SS", "2026-12-01", ""],
+["Kabin Dewan Beringin Sek. 24 Shah Alam", "", 50000.0, "", "PBT", "2026-12-04", "", "MBSA"]]},
 {"k":"N42 Meru","s":"KSP","p":[
 ["Membaikpulih dan Menggantikan Bumbung di Surau Jamiatun Nikmat, Jalan Bukit Cherakah", "Fadz Bina Enterprise", 50000.0, "2026-11-26", "SS", "2026-12-01", ""]]},
 {"k":"N50 Kota Kemuning","s":"KSP","p":[
 ["Membekal dan Memasang Lampu Solar di Kampung Baru Hicom Dalam", "Firaz Construction", 20000.0, "2026-11-05", "SS", "2026-11-24", ""],
-["Menaik Taraf Surau Al-Hayy Sertal Lain-Lain Kerja yang Berkaitan di Putra Height Dalam", "Sinar Jalin Enterprise", 20000.0, "2026-11-12", "SS", "2026-11-24", ""]]},
+["Menaik Taraf Surau Al-Hayy Sertal Lain-Lain Kerja yang Berkaitan di Putra Height Dalam", "Sinar Jalin Enterprise", 20000.0, "2026-11-12", "SS", "2026-11-24", ""],
+["Alat permainan Jalan Tanjung Jinti, Sek. 28/19", "", 25000.0, "", "PBT", "2026-12-04", "", "MBSA"]]},
 {"k":"MARRIS","s":"Negeri","p":[
 ["Menurap Semula Jalan di Lorong Lot 624, Lorong Lot 624 (A) dan Lorong Lot 1940 di Kampung Padang Jawa di Dalam", "Mejati Jaya Enterprise", 83276.0, "2026-05-18", "SS", "2026-03-10", ""],
 ["Menurap Semula Jalan di Lorong Lot 1941 dan Lorong Lot 627 (B) di Kampung Padang Jawa di Dalam", "Legasi Afs Resources", 60871.0, "2026-05-18", "SS", "2026-03-10", ""],
