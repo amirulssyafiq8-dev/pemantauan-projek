@@ -1,5 +1,5 @@
 {
-"dikemaskini": "2026-12-03",
+"dikemaskini": "2026-12-04",
 "kawasan": [
 {"k":"N29 Seri Serdang","s":"ADUN","p":[
 ["Ruang pembuangan sampah SK Serdang", "Ckelon Enterprise", 18048.0, "2026-08-05", "SS", "2026-08-06", ""],
@@ -67,7 +67,7 @@
 ["Pagar gelanggang bola tampar Jalan Kristal Sek. 7", "RDS Global Resources", 49998.0, "2026-12-10", "SS", "2026-12-03", ""],
 ["Turap perkarangan Surau Al-Ansor Sek. 2", "Thousand D Resources", 50000.0, "2026-12-21", "SS", "2026-12-03", ""],
 ["Tangga keluli berbumbung & laluan pejalan kaki Emira, Sek. 13", "", 0, "", "BATAL", "2026-12-03", "Batal"],
-["Tebang pokok berisiko, Pangsapuri Danaumas Sek. 7", "Subur Julang Enterprise", 45000.0, "", "BM", "2026-11-24", ""],
+["Tebang pokok berisiko, Pangsapuri Danaumas Sek. 7", "Subur Julang Enterprise", 44000.0, "2026-12-25", "DP", "2026-12-03", ""],
 ["Bangku & meja konkrit padang permainan Jalan Tengku Dhiauddin 9/15, Sek. 9", "", 0, "", "BATAL", "2026-12-03", "Dibawa ke tahun hadapan"]]},
 {"k":"N41 Batu Tiga","s":"ADUN","p":[
 ["Tempat wuduk Sekolah KAFA Masjid Al-Azhariah Sek. 18", "Fadz Resources Enterprise", 48252.0, "2026-12-08", "DP", "2026-10-22", ""],
@@ -87,10 +87,10 @@
 ["Tabika KEMAS Nur Kasih, Kg. Tengah B Puchong", "Pentas Wawasan Enterprise", 39371.0, "2026-12-09", "SS", "2026-10-16", ""],
 ["Perabot & peralatan Klinik Kesihatan Batu 13 & 14 (LO)", "Perniagaan Bekalan Abadi Sdn Bhd", 46295.0, "2026-12-14", "DP", "2026-12-03", ""]]},
 {"k":"P104 Subang","s":"Parlimen","p":[
-["Turap jalan sekeliling kuarters IPD Subang Jaya", "", 150000.0, "", "BM", "2026-11-02", ""],
-["Naik taraf gelanggang Taman Permainan SLCF Pangsapuri PJS 7, Bandar Sunway", "", 45000.0, "", "BM", "2026-11-02", ""],
-["Turap jalan & kawasan parkir Pangsapuri Angsana USJ 1", "", 65000.0, "", "BM", "2026-11-02", ""],
-["Naik taraf gelanggang badminton Pangsapuri Meranti USJ 1", "", 35000.0, "", "BM", "2026-11-17", ""]]},
+["Turap jalan sekeliling kuarters IPD Subang Jaya", "", 150000.0, "", "BM", "2026-12-03", ""],
+["Naik taraf gelanggang Taman Permainan SLCF Pangsapuri PJS 7, Bandar Sunway", "", 45000.0, "", "BM", "2026-12-03", ""],
+["Turap jalan & kawasan parkir Pangsapuri Angsana USJ 1", "", 65000.0, "", "BM", "2026-12-03", ""],
+["Naik taraf gelanggang badminton Pangsapuri Meranti USJ 1", "", 35000.0, "", "BM", "2026-12-03", ""]]},
 {"k":"P106 Damansara","s":"Parlimen","p":[
 ["Tangki air bocor, Rumah Pangsa Puncak Kayu Ara", "Sepia Puncak Enterprise", 50000.0, "2026-09-16", "SS", "2026-10-31", ""],
 ["Taman permainan Pangsapuri Pelangi Ara", "Tekno Asli", 50000.0, "2026-09-16", "SS", "2026-07-22", ""],
@@ -100,10 +100,10 @@
 ["Taman permainan & gelanggang takraw Flat Sri Cemara", "S&M Damai Enterprise", 50000.0, "2026-12-09", "DP", "2026-10-17", ""],
 ["Gelanggang pickleball Jalan SS 4D/6", "Xtreme 1 Resources", 50000.0, "2026-12-09", "SS", "2026-10-17", ""],
 ["Outdoor gym SS2/48", "", 53975.0, "", "BM", "2026-11-17", ""],
-["Tandas OKU Dewan Serbaguna MBPJ SS 3/14", "", 60518.0, "", "BM", "2026-11-17", ""],
-["Longkang Jalan PJU 1/20 & sekitar", "", 135141.64, "", "BM", "2026-11-17", ""],
-["Baik pulih taman permainan Pangsapuri Sri Aman", "", 50000.0, "", "BM", "2026-11-17", ""],
-["Baik pulih Balai Polis Kota Damansara", "", 57290.76, "", "BM", "2026-11-17", ""]]},
+["Tandas OKU Dewan Serbaguna MBPJ SS 3/14", "", 60518.0, "", "BM", "2026-12-03", ""],
+["Longkang Jalan PJU 1/20 & sekitar", "", 135141.64, "", "BM", "2026-12-03", ""],
+["Baik pulih taman permainan Pangsapuri Sri Aman", "", 50000.0, "", "BM", "2026-12-03", ""],
+["Baik pulih Balai Polis Kota Damansara", "", 57290.76, "", "BM", "2026-12-03", ""]]},
 {"k":"P107 Sungai Buloh","s":"Parlimen","p":[
 ["Gelanggang serbaguna Pejabat Daerah dan Tanah Petaling", "NA Pro Resources", 199980.0, "2026-06-08", "SS", "2026-07-28", ""],
 ["Turap jalan Lot 3496, Kg. Melayu Subang U4", "Top Strong Enterprise", 46800.0, "2026-09-11", "SS", "2026-09-05", ""],
@@ -137,8 +137,8 @@
 ["Turap jalan Lorong Ustaz Roslan, Kg. Melayu Subang", "Acropora Resources", 84755.0, "2027-02-02", "BM", "2026-12-01", ""],
 ["Bumbung laluan lobi Pangsapuri Vista Damansara", "", 50000.0, "", "BM", "2026-11-24", ""],
 ["Taman permainan PKR Rampai Idaman, Prima Damansara", "", 50350.0, "", "BM", "2026-11-24", ""],
-["2 gelanggang hybrid (bola tampar & takraw) padang bola Sek. 7 Kota Damansara", "", 28600.0, "", "BM", "2026-11-24", ""],
-["Gelanggang hybrid (bola tampar & takraw) Pangsapuri Gugusan Matahari, Sek. 4 Kota Damansara", "", 26022.0, "", "BM", "2026-11-24", ""]]},
+["2 gelanggang hybrid (bola tampar & takraw) padang bola Sek. 7 Kota Damansara", "", 28600.0, "", "BM", "2026-12-03", ""],
+["Gelanggang hybrid (bola tampar & takraw) Pangsapuri Gugusan Matahari, Sek. 4 Kota Damansara", "", 26022.0, "", "BM", "2026-12-03", ""]]},
 {"k":"P108 Shah Alam","s":"Parlimen","p":[
 ["Turap jalan Blok 1–5 Pangsapuri PKNS 18/47", "Tamsir Construction", 50000.0, "2026-08-25", "SS", "2026-08-28", ""],
 ["Mihrab Surau Blok 4 Pusat Perniagaan Worldwide", "Tiong Man Construction", 50000.0, "2026-09-11", "SS", "2026-09-30", ""],
