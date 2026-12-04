@@ -95,6 +95,21 @@
   .tile.bad .num { color: var(--red); }
   th { background: var(--yel-l); color: var(--fg); }
   .st.SS { background: var(--red); color: #fff; border-color: var(--red); } .st.DP { background: var(--yel); border-color: var(--yel); } .st.BM { background: #f6d2b3; border-color: #f6d2b3; }
+  .fold summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+  .fold summary::-webkit-details-marker { display: none; }
+  .fold summary::after { content: '▾'; margin-left: auto; color: var(--red); font-weight: 800; transition: transform .2s; }
+  .fold[open] summary::after { transform: rotate(180deg); }
+  .fold[open] summary { margin-bottom: 12px; }
+  .bars.compact { gap: 8px; }
+  .bars.compact .trk { height: 12px; }
+  .bars.compact .nm small { display: inline; margin-left: 6px; }
+  @media (max-width: 520px) {
+    .bars.compact .bar-row { grid-template-columns: 1fr auto; row-gap: 4px; }
+    .bars.compact .nm { font-size: 0.9rem; } .bars.compact .nm small { display: block; margin-left: 0; font-size: 0.75rem; }
+    .bars.compact .v { font-size: 0.9rem; }
+    .bars.compact .trk { height: 8px; }
+    h2 { font-size: 0.95rem; }
+  }
 </style>
 </head>
 <body>
@@ -118,11 +133,10 @@
     </div>
     <div class="big" id="big"></div>
   </section>
-  <section class="card">
-    <h2>Peruntukan Kerajaan Negeri ikut program</h2>
-    <div class="legend"><span><i class="sw" style="background:var(--red)"></i>Siap sepenuhnya</span><span><i class="sw" style="background:var(--yel)"></i>Belum siap</span></div>
-    <div class="bars" id="bars-negeri"></div>
-  </section>
+  <details class="card fold" id="fold-negeri">
+    <summary><h2>Kerajaan Negeri ikut program</h2><span class="muted" id="negeri-ring"></span></summary>
+    <div class="bars compact" id="bars-negeri"></div>
+  </details>
   <p class="lead" id="lead">Memuatkan data…</p>
 
   <section class="tiles">
@@ -280,6 +294,9 @@
       const trk = el('div', 'trk'); const fill = el('i'); fill.style.width = (ss / rs.length * 100).toFixed(1) + '%'; trk.appendChild(fill);
       row.append(nm, trk, el('span', 'v', ss + '/' + rs.length + ' siap')); hn.appendChild(row);
     });
+    const nAll = rows.filter((r) => r.sumber === 'Negeri');
+    $('negeri-ring').textContent = ng.size + ' program · ' + nAll.filter((r) => r.status === 'SS').length + '/' + nAll.length + ' siap';
+    if (window.innerWidth > 720) $('fold-negeri').open = true;
     const tot = rows.length, ss = rows.filter((r) => r.status === 'SS').length, pct = Math.round(ss / tot * 100);
     const NS = 'http://www.w3.org/2000/svg', big = $('big'); big.replaceChildren();
     const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 120 120');
