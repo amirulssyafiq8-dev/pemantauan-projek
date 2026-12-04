@@ -7,27 +7,26 @@
 <title>Pemantauan Projek Petaling 2026</title>
 <style>
   :root {
-    --bg: #faf9f5; --panel: #ffffff; --fg: #1f1e1b; --muted: #6b6a64; --line: #e6e3da;
-    --bad: #b3261e; --warn: #a15c00; --c-bm: #8a8fd6; --c-dp: #d9a441; --c-ss: #4f9a6b; --c-batal: #c4c2bb;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #1b1a18; --panel: #252420; --fg: #ecebe6; --muted: #a3a199; --line: #3a3833; --bad: #f2867f; --warn: #e6b05a; }
+    --bg: #f5ebdc; --panel: #fffaf2; --fg: #2a2a33; --muted: #6e6559; --line: #e8dac4;
+    --red: #c8102e; --red-d: #a50e25; --yel: #f8d66d; --yel-l: #fbe7a6;
+    --bad: #c8102e; --warn: #a8650a; --c-bm: #e08a3c; --c-dp: #f2c94c; --c-ss: #c8102e; --c-batal: #c9bba5;
+    color-scheme: light;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; display: grid; gap: 20px; }
-  h1 { font: 400 clamp(1.6rem, 4vw, 2.2rem)/1.15 Georgia, "Times New Roman", serif; margin: 0; }
-  h2 { font-size: 1.05rem; font-weight: 600; margin: 0; }
+  h1 { font: 800 clamp(1.5rem, 4vw, 2.2rem)/1.1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fg); margin: 0; }
+  h2 { font-size: 1.05rem; font-weight: 800; margin: 0; justify-self: start; background: var(--yel); padding: 3px 10px; border-radius: 3px; }
   p { margin: 0; }
   .muted { color: var(--muted); }
   .small { font-size: 0.85rem; }
   .lead b { font-weight: 700; }
   .lead .bad { color: var(--bad); } .lead .warn { color: var(--warn); }
   .tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
-  .tile, .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  .tile, .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
   .tile { padding: 12px 16px; display: grid; gap: 4px; align-content: start; }
   .tile .lbl { font-size: 0.8rem; color: var(--muted); }
-  .tile .num { font: 400 1.9rem/1.1 Georgia, serif; font-variant-numeric: tabular-nums; }
+  .tile .num { font: 800 1.9rem/1.1 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
   .tile.bad .num { color: var(--bad); } .tile.warn .num { color: var(--warn); }
   .card { padding: 16px; display: grid; gap: 10px; min-width: 0; align-content: start; }
   .grid2 { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
@@ -62,7 +61,7 @@
   .pie-wrap { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: center; }
   .pie { width: min(180px, 60vw); }
   .pie svg { display: block; width: 100%; height: auto; }
-  .pie .c1 { font: 400 28px Georgia, serif; fill: var(--fg); }
+  .pie .c1 { font: 800 28px system-ui, sans-serif; fill: var(--fg); }
   .pie .c2 { font-size: 11px; fill: var(--muted); }
   .pie path { stroke: var(--panel); stroke-width: 2; }
   .pie-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 0.9rem; min-width: 180px; }
@@ -72,18 +71,56 @@
   details summary { cursor: pointer; font-weight: 600; }
   footer { font-size: 0.8rem; color: var(--muted); }
   @media (max-width: 640px) { .hide-n { display: none; } }
+
+  .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
+  .kicker { font: italic 800 clamp(2.2rem, 7vw, 3.6rem)/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--red); margin: 0; }
+  .imbas { text-align: right; font-size: 0.8rem; color: var(--muted); }
+  .imbas b { color: var(--red); letter-spacing: .03em; font-size: 0.75rem; }
+  .hero { display: grid; gap: 14px; grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr); }
+  @media (max-width: 720px) { .hero { grid-template-columns: 1fr; } }
+  .bars { display: grid; gap: 12px; }
+  .bar-row { display: grid; grid-template-columns: 150px 1fr auto; gap: 12px; align-items: center; }
+  @media (max-width: 520px) { .bar-row { grid-template-columns: 1fr auto; } .bar-row .trk { grid-column: 1 / -1; grid-row: 2; } }
+  .bar-row .nm { font-weight: 700; line-height: 1.2; } .bar-row .nm small { display: block; font-weight: 400; color: var(--muted); }
+  .trk { height: 22px; background: var(--yel); border-radius: 3px; overflow: hidden; }
+  .trk i { display: block; height: 100%; background: var(--red); }
+  .bar-row .v { font-weight: 800; color: var(--red); white-space: nowrap; }
+  .big { background: var(--red); color: #fff; border-radius: 14px; padding: 20px; display: grid; justify-items: center; align-content: center; gap: 10px; text-align: center; }
+  .big svg { width: min(170px, 50vw); height: auto; }
+  .big p { font-weight: 700; }
+  .tiles .tile { border: 0; background: var(--yel-l); }
+  .tiles .tile.hot { background: var(--red); color: #fff; } .tiles .tile.hot .lbl { color: #ffe3e6; } .tiles .tile.hot .num { color: #fff; }
+  .tiles .tile .lbl { color: #5b4a2c; font-weight: 600; }
+  .tile.bad .num { color: var(--red); }
+  th { background: var(--yel-l); color: var(--fg); }
+  .st.SS { background: var(--red); color: #fff; border-color: var(--red); } .st.DP { background: var(--yel); border-color: var(--yel); } .st.BM { background: #f6d2b3; border-color: #f6d2b3; }
 </style>
 </head>
 <body>
 <main class="wrap">
-  <header style="display:grid;gap:8px">
-    <h1>Pemantauan Projek Petaling 2026</h1>
-    <p class="lead" id="lead">Memuatkan data…</p>
-    <p class="muted small">Projek ADUN (Kategori B), Parlimen (ICU), KSP (KitaSelangor Penyayang) dan Peruntukan Kerajaan Negeri, Daerah Petaling. Data dikemas kini pada <b id="tarikh">—</b>; kiraan hari ikut tarikh hari ini.</p>
+  <header style="display:grid;gap:10px">
+    <div class="hero-top">
+      <div>
+        <p class="kicker">Pencapaian</p>
+        <h1>Unit Pembangunan Fizikal</h1>
+        <p class="muted">Status projek sehingga <b id="tarikh">—</b></p>
+      </div>
+      <p class="imbas"><b>PEMANTAUAN PROJEK SECARA LANGSUNG</b><br>Daerah Petaling 2026 · bit.ly/pantau-petaling</p>
+    </div>
   </header>
 
+  <section class="hero">
+    <div class="card">
+      <h2>Status projek mengikut sumber peruntukan</h2>
+      <div class="legend"><span><i class="sw" style="background:var(--red)"></i>Siap sepenuhnya</span><span><i class="sw" style="background:var(--yel)"></i>Belum siap</span></div>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div class="big" id="big"></div>
+  </section>
+  <p class="lead" id="lead">Memuatkan data…</p>
+
   <section class="tiles">
-    <div class="tile"><span class="lbl">Jumlah projek</span><span class="num" id="k-jumlah">—</span><span class="lbl">Nilai RM <span id="k-nilai">—</span></span></div>
+    <div class="tile hot"><span class="lbl">Jumlah projek</span><span class="num" id="k-jumlah">—</span><span class="lbl">Nilai RM <span id="k-nilai">—</span></span></div>
     <div class="tile bad"><span class="lbl">Lewat tarikh siap</span><span class="num" id="k-lewat">—</span><span class="lbl">Nilai RM <span id="k-nlewat">—</span></span></div>
     <div class="tile warn"><span class="lbl">Tamat dalam 14 hari</span><span class="num" id="k-tamat">—</span><span class="lbl">Status BM atau DP</span></div>
     <div class="tile warn"><span class="lbl">Siap pada Disember</span><span class="num" id="k-risiko">—</span><span class="lbl">Risiko bayaran ke 2027</span></div>
@@ -215,6 +252,24 @@
       el('b', 'warn', String(s.risiko)), document.createTextNode(' dijadual siap pada bulan Disember, hampir dengan tutup bayaran akhir tahun.'));
   }
 
+  function hero() {
+    const L = { ADUN: 'Ahli Dewan Negeri', Parlimen: 'Parlimen', KSP: 'KSP', Negeri: 'Kerajaan Negeri' };
+    const host = $('bars'); host.replaceChildren();
+    ['Negeri', 'ADUN', 'Parlimen', 'KSP'].forEach((s) => {
+      const rs = rows.filter((r) => r.sumber === s); if (!rs.length) return;
+      const ss = rs.filter((r) => r.status === 'SS').length;
+      const row = el('div', 'bar-row'); const nm = el('div', 'nm', L[s]); nm.appendChild(el('small', '', rs.length + ' projek'));
+      const trk = el('div', 'trk'); const fill = el('i'); fill.style.width = (ss / rs.length * 100).toFixed(1) + '%'; trk.appendChild(fill);
+      row.append(nm, trk, el('span', 'v', ss + ' siap')); host.appendChild(row);
+    });
+    const tot = rows.length, ss = rows.filter((r) => r.status === 'SS').length, pct = Math.round(ss / tot * 100);
+    const NS = 'http://www.w3.org/2000/svg', big = $('big'); big.replaceChildren();
+    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 120 120');
+    const C = 2 * Math.PI * 50;
+    svg.innerHTML = `<circle cx="60" cy="60" r="50" fill="none" stroke="#7d0a1c" stroke-width="13"/><circle cx="60" cy="60" r="50" fill="none" stroke="#f8d66d" stroke-width="13" stroke-dasharray="${C * pct / 100} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="70" text-anchor="middle" fill="#fff" font-size="30" font-weight="800">${pct}%</text>`;
+    big.append(svg, el('p', '', `${ss} daripada ${tot} projek siap sepenuhnya`));
+  }
+
   function chart() {
     const box = $('carta'); box.replaceChildren();
     const groups = [];
@@ -339,7 +394,7 @@
     const tb = $('jadual'); tb.replaceChildren();
     vs.forEach((r) => {
       const tr = el('tr');
-      const st = el('td'); st.appendChild(el('span', 'st', r.status === 'BATAL' ? 'Batal' : r.status));
+      const st = el('td'); st.appendChild(el('span', 'st ' + r.status, r.status === 'BATAL' ? 'Batal' : r.status));
       const pc = el('td');
       [[r.lewat, 'Lewat', 'bad'], [r.tamat14, 'Tamat 14 hari', 'warn'], [r.risiko, 'Siap Disember', 'warn'], [r.basi, 'Tiada kemas kini', 'mute'], [r.tiadaTarikh, 'Belum ada tarikh', 'mute']]
         .forEach(([on, t, cl]) => { if (on) pc.appendChild(el('span', 'pill ' + cl, t)); });
@@ -377,7 +432,7 @@
   fetch('data.json', { cache: 'no-cache' }).then((r) => r.json()).then((data) => {
     $('tarikh').textContent = tarikh(data.dikemaskini);
     rows = prepare(data);
-    summary(); pie(); chart(); kontraktor(); wire(); table();
+    summary(); hero(); pie(); chart(); kontraktor(); wire(); table();
   }).catch(() => { $('lead').textContent = 'Data tidak dapat dimuatkan. Cuba muat semula halaman.'; });
 })();
 </script>
