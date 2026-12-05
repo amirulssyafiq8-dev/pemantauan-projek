@@ -603,7 +603,9 @@
       document.querySelectorAll('.pie-tabs button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       pie();
     }));
-    $('b-csv').addEventListener('click', csv);
+    if (!/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) {
+      $('b-csv').hidden = true; $('csv-msg').textContent = 'Muat turun CSV hanya di bit.ly/pantau-petaling.';
+    } else $('b-csv').addEventListener('click', csv);
     let w = window.innerWidth;
     window.addEventListener('resize', () => { if (window.innerWidth !== w) { w = window.innerWidth; chart(); } });
   }
