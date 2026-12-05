@@ -122,6 +122,12 @@
   .tl img { width: 150px; height: 112px; object-fit: cover; border-radius: 8px; display: block; background: var(--yel-l); }
   .tl figcaption b { color: var(--fg); }
   .pct { font-size: 0.72rem; font-weight: 700; margin-left: 4px; color: var(--muted); }
+  .aktif { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0 8px; }
+  .aktif span { background: var(--yel-l); border-radius: 999px; padding: 3px 10px; font-size: 0.8rem; font-weight: 600; }
+  .aktif button, .eksport button { font: inherit; font-size: 0.8rem; font-weight: 700; color: var(--red); background: #fff; border: 1px solid var(--red); border-radius: 999px; padding: 4px 12px; cursor: pointer; min-height: 32px; }
+  .eksport { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+  .big .pdt { margin: 0; font-size: 0.9rem; background: rgba(255,255,255,.15); padding: 4px 10px; border-radius: 8px; }
+  [hidden] { display: none !important; }
 </style>
 <meta name="theme-color" content="#c8102e">
 <link rel="manifest" href="manifest.webmanifest">
@@ -134,7 +140,7 @@
   <header style="display:grid;gap:10px">
     <div class="hero-top">
       <div>
-        <p class="kicker">Pencapaian</p>
+        <p class="kicker">Pemantauan</p>
         <h1>Unit Pembangunan Fizikal</h1>
         <p class="muted">Status projek sehingga <b id="tarikh">—</b></p>
       </div>
@@ -161,7 +167,7 @@
     <div class="tile hot"><span class="lbl">Jumlah projek</span><span class="num" id="k-jumlah">—</span><span class="lbl">Nilai RM <span id="k-nilai">—</span></span></div>
     <div class="tile bad"><span class="lbl">Lewat tarikh siap</span><span class="num" id="k-lewat">—</span><span class="lbl">Nilai RM <span id="k-nlewat">—</span></span></div>
     <div class="tile warn"><span class="lbl">Tamat dalam 14 hari</span><span class="num" id="k-tamat">—</span><span class="lbl">Status BM atau DP</span></div>
-    <div class="tile warn"><span class="lbl">Siap pada Disember</span><span class="num" id="k-risiko">—</span><span class="lbl">Risiko bayaran ke 2027</span></div>
+    <div class="tile warn"><span class="lbl">Siap pada Disember</span><span class="num" id="k-risiko">—</span><span class="lbl"><b id="k-risikobm">—</b> masih belum mula (risiko tinggi)</span></div>
     <div class="tile"><span class="lbl">Tiada kemas kini &gt; 30 hari</span><span class="num" id="k-basi">—</span><span class="lbl">Projek belum SS</span></div>
   </section>
 
@@ -201,7 +207,7 @@
 
   <section class="card" id="senarai">
     <h2>Senarai projek</h2>
-    <p class="muted small">Disusun ikut hari ke tarikh siap; nombor negatif bermakna dah lewat. Klik tajuk lajur untuk susun semula.</p>
+    <p class="muted small">Disusun ikut hari ke tarikh siap; projek paling lewat di atas. Klik tajuk lajur untuk susun semula.</p>
     <div class="filters">
       <select id="f-sumber" aria-label="Sumber peruntukan">
         <option value="">Semua peruntukan</option><option value="ADUN">ADUN (Kategori B)</option><option value="Parlimen">Parlimen (ICU)</option><option value="KSP">KSP</option><option value="Negeri">Kerajaan Negeri</option>
@@ -212,12 +218,14 @@
       </select>
       <select id="f-pantau" aria-label="Pantauan">
         <option value="">Semua projek</option><option value="perlu">Perlu tindakan</option><option value="lewat">Lewat tarikh siap</option>
-        <option value="tamat14">Tamat dalam 14 hari</option><option value="risiko">Siap pada Disember</option>
+        <option value="tamat14">Tamat dalam 14 hari</option><option value="risiko">Siap pada Disember</option><option value="risikoBM">Siap Disember, belum mula</option>
         <option value="basi">Tiada kemas kini &gt; 30 hari</option><option value="tiadaTarikh">Belum ada tarikh</option>
       </select>
       <input id="f-cari" type="search" placeholder="Cari projek, kontraktor atau kawasan" aria-label="Cari">
       <span class="muted small" id="kiraan">—</span>
     </div>
+    <div class="aktif" id="aktif" hidden></div>
+    <div class="eksport"><button type="button" id="b-csv">Muat turun senarai (CSV)</button><span class="muted small" id="csv-msg"></span></div>
     <div class="tablebox">
       <table>
         <thead><tr>
@@ -239,7 +247,7 @@
 
   <details class="card">
     <summary>Takrif pantauan</summary>
-    <p class="muted small"><b>BM</b>: belum mula. <b>DP</b>: dalam pelaksanaan. <b>SS</b>: siap sepenuhnya. <b>Lewat</b>: tarikh siap dah lepas tetapi status masih BM atau DP. <b>Tamat 14 hari</b>: tarikh siap dalam 14 hari akan datang. <b>Siap Disember</b>: tarikh siap jatuh dalam bulan Disember, berisiko bayaran terbawa ke tahun depan. <b>Tiada kemas kini</b>: kemas kini terakhir lebih 30 hari lalu, atau tiada tarikh langsung. <b>Belum ada tarikh</b>: projek tanpa tarikh siap. <b>Dilaksana PBT</b>: projek KSP yang dilaksanakan oleh PBT (MBPJ, MBSJ, MBSA), bukan PDT; dikira dalam jumlah projek tetapi tidak dipantau. Projek SS, Batal dan PBT tidak dipantau.</p>
+    <p class="muted small"><b>BM</b>: belum mula. <b>DP</b>: dalam pelaksanaan. <b>SS</b>: siap sepenuhnya. <b>Lewat</b>: tarikh siap dah lepas tetapi status masih BM atau DP. <b>Tamat 14 hari</b>: tarikh siap dalam 14 hari akan datang. <b>Siap Disember</b>: tarikh siap jatuh dalam bulan Disember, berisiko bayaran terbawa ke tahun depan; <b>Disember, belum mula</b> ialah yang paling berisiko. <b>Nilai siap</b>: nilai projek SS berbanding nilai semua projek PDT yang tidak batal. <b>Pelaksanaan PDT sahaja</b>: peratus siap tanpa projek PBT. <b>Tiada kemas kini</b>: kemas kini terakhir lebih 30 hari lalu, atau tiada tarikh langsung. <b>Belum ada tarikh</b>: projek tanpa tarikh siap. <b>Dilaksana PBT</b>: projek KSP yang dilaksanakan oleh PBT (MBPJ, MBSJ, MBSA), bukan PDT; dikira dalam jumlah projek tetapi tidak dipantau. Projek SS, Batal dan PBT tidak dipantau.</p>
   </details>
 
   <footer>Unit Pembangunan Fizikal, Pejabat Daerah dan Tanah Petaling.</footer>
@@ -298,6 +306,7 @@
     });
   }
 
+  const rm = (v) => 'RM' + (v >= 1e6 ? (v / 1e6).toFixed(2) + 'j' : Math.round(v / 1e3) + 'k');
   function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
 
   function prepare(data) {
@@ -314,6 +323,7 @@
         lewat: !selesai && h !== null && h < 0,
         tamat14: !selesai && h !== null && h >= 0 && h <= 14,
         risiko: !selesai && !!siap && siap.slice(5, 7) === '12',
+        risikoBM: !selesai && !!siap && siap.slice(5, 7) === '12' && status === 'BM',
         basi: !selesai && (sejak === null || sejak > 30),
         tiadaTarikh: !selesai && !siap,
       };
@@ -326,10 +336,10 @@
   function summary() {
     const n = (k) => rows.filter((r) => r[k]).length;
     const sum = (rs) => rs.reduce((a, r) => a + (r.nilai || 0), 0);
-    const s = { jumlah: rows.length, nilai: sum(rows), lewat: n('lewat'), nlewat: sum(rows.filter((r) => r.lewat)), tamat: n('tamat14'), risiko: n('risiko'), basi: n('basi') };
+    const s = { jumlah: rows.length, nilai: sum(rows), lewat: n('lewat'), nlewat: sum(rows.filter((r) => r.lewat)), tamat: n('tamat14'), risiko: n('risiko'), risikoBM: n('risikoBM'), basi: n('basi') };
     $('k-jumlah').textContent = s.jumlah; $('k-nilai').textContent = fmt0.format(s.nilai);
     $('k-lewat').textContent = s.lewat; $('k-nlewat').textContent = fmt0.format(s.nlewat);
-    $('k-tamat').textContent = s.tamat; $('k-risiko').textContent = s.risiko; $('k-basi').textContent = s.basi;
+    $('k-tamat').textContent = s.tamat; $('k-risiko').textContent = s.risiko; $('k-risikobm').textContent = s.risikoBM; $('k-basi').textContent = s.basi;
     const lead = $('lead'); lead.replaceChildren(
       el('b', 'bad', String(s.lewat)), document.createTextNode(' projek dah melepasi tarikh siap tetapi belum SS, '),
       el('b', 'warn', String(s.tamat)), document.createTextNode(' akan tamat dalam 14 hari, dan '),
@@ -342,7 +352,9 @@
     ['Negeri', 'ADUN', 'Parlimen', 'KSP'].forEach((s) => {
       const rs = rows.filter((r) => r.sumber === s); if (!rs.length) return;
       const ss = rs.filter((r) => r.status === 'SS').length, pb = rs.filter((r) => r.pbt).length;
+      const nT = rs.filter((r) => !r.pbt && r.status !== 'BATAL').reduce((a, r) => a + (r.nilai || 0), 0), nS = rs.filter((r) => r.status === 'SS').reduce((a, r) => a + (r.nilai || 0), 0);
       const row = el('div', 'bar-row'); const nm = el('div', 'nm', L[s]); nm.appendChild(el('small', '', rs.length + ' projek' + (pb ? ' · ' + pb + ' oleh PBT' : '')));
+      nm.appendChild(el('small', '', 'Nilai siap ' + rm(nS) + ' / ' + rm(nT)));
       const trk = el('div', 'trk'); const fill = el('i'); fill.style.width = (ss / rs.length * 100).toFixed(1) + '%'; trk.appendChild(fill);
       if (pb) { const f2 = el('i', 'pbt'); f2.style.width = (pb / rs.length * 100).toFixed(1) + '%'; trk.appendChild(f2); }
       row.append(nm, trk, el('span', 'v', ss + ' siap')); host.appendChild(row);
@@ -375,7 +387,13 @@
     svg.innerHTML = `<circle cx="60" cy="60" r="50" fill="none" stroke="#7d0a1c" stroke-width="13"/><circle cx="60" cy="60" r="50" fill="none" stroke="#f8d66d" stroke-width="13" stroke-dasharray="${C * pct / 100} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="70" text-anchor="middle" fill="#fff" font-size="30" font-weight="800">${pct}%</text>`;
     const npb = rows.filter((r) => r.pbt).length;
     big.append(svg, el('p', '', `${ss} daripada ${tot} projek siap sepenuhnya`));
-    if (npb) big.appendChild(el('small', '', `Termasuk ${npb} projek KSP yang dilaksana PBT`));
+    if (npb) {
+      const pdt = rows.filter((r) => !r.pbt), sp = pdt.filter((r) => r.status === 'SS').length;
+      big.appendChild(el('small', '', `Termasuk ${npb} projek KSP yang dilaksana PBT`));
+      big.appendChild(el('p', 'pdt', `Pelaksanaan PDT sahaja: ${sp}/${pdt.length} (${Math.round(sp / pdt.length * 100)}%)`));
+    }
+    const nT = rows.filter((r) => !r.pbt && r.status !== 'BATAL').reduce((a, r) => a + (r.nilai || 0), 0), nS = rows.filter((r) => r.status === 'SS').reduce((a, r) => a + (r.nilai || 0), 0);
+    big.appendChild(el('small', '', `Nilai siap ${rm(nS)} daripada ${rm(nT)} (${Math.round(nS / nT * 100)}%)`));
   }
 
   function chart() {
@@ -496,7 +514,38 @@
     return vs;
   }
 
+  function aktif() {
+    const box = $('aktif'); box.replaceChildren();
+    const lbl = (id) => { const o = $(id); return o.options[o.selectedIndex].text; };
+    const on = [['f-sumber', state.sumber], ['f-kawasan', state.kawasan], ['f-status', state.status], ['f-pantau', state.pantau]].filter(([, v]) => v).map(([id]) => lbl(id));
+    if (state.cari) on.push('Cari: ' + state.cari);
+    box.hidden = !on.length; if (!on.length) return;
+    on.forEach((t) => box.appendChild(el('span', '', t)));
+    const b = el('button', '', 'Reset penapis'); b.type = 'button';
+    b.addEventListener('click', () => {
+      ['sumber', 'kawasan', 'status', 'pantau', 'cari'].forEach((k) => { state[k] = ''; });
+      ['f-sumber', 'f-kawasan', 'f-status', 'f-pantau', 'f-cari'].forEach((id) => { $(id).value = ''; });
+      table();
+    });
+    box.appendChild(b);
+  }
+
+  function csv() {
+    const q = (v) => { const t = v === null || v === undefined ? '' : String(v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+    const H = ['Sumber', 'Kawasan', 'Bil', 'Projek', 'Kontraktor', 'Nilai (RM)', 'Tarikh siap', 'Status', 'Hari', 'Kemas kini', 'Pantauan'];
+    const L = visible().map((r) => [r.sumber, r.kawasan, r.bil, r.projek, r.kontraktor, r.nilai, r.siap, r.status, r.hari, r.kemaskini,
+      [[r.lewat, 'Lewat'], [r.tamat14, 'Tamat 14 hari'], [r.risikoBM, 'Disember belum mula'], [r.risiko && !r.risikoBM, 'Siap Disember'], [r.basi, 'Tiada kemas kini'], [r.tiadaTarikh, 'Belum ada tarikh']].filter((x) => x[0]).map((x) => x[1]).join('; ')]);
+    const txt = '\ufeff' + [H].concat(L).map((r) => r.map(q).join(',')).join('\r\n');
+    try {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv;charset=utf-8' }));
+      a.download = 'pantau-petaling-' + new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 10) + '.csv';
+      document.body.appendChild(a); a.click(); a.remove();
+      $('csv-msg').textContent = L.length + ' projek dimuat turun.';
+    } catch (e) { $('csv-msg').textContent = 'Muat turun tidak dibenarkan di sini. Buka bit.ly/pantau-petaling.'; }
+  }
+
   function table() {
+    aktif();
     const vs = visible();
     $('kiraan').textContent = `${vs.length} daripada ${rows.length} projek`;
     const tb = $('jadual'); tb.replaceChildren();
@@ -507,12 +556,12 @@
       const pj = el('td', 'proj', r.projek);
       if (r.galeri.length) { const b = el('button', 'camb', '📷 ' + r.galeri.length); b.type = 'button'; b.setAttribute('aria-expanded', String(terbuka.has(r.id))); b.addEventListener('click', () => { terbuka.has(r.id) ? terbuka.delete(r.id) : terbuka.add(r.id); table(); }); pj.appendChild(b); }
       const pc = el('td');
-      [[r.lewat, 'Lewat', 'bad'], [r.tamat14, 'Tamat 14 hari', 'warn'], [r.risiko, 'Siap Disember', 'warn'], [r.basi, 'Tiada kemas kini', 'mute'], [r.tiadaTarikh, 'Belum ada tarikh', 'mute']]
+      [[r.lewat, 'Lewat', 'bad'], [r.tamat14, 'Tamat 14 hari', 'warn'], [r.risikoBM, 'Disember, belum mula', 'bad'], [r.risiko && !r.risikoBM, 'Siap Disember', 'warn'], [r.basi, 'Tiada kemas kini', 'mute'], [r.tiadaTarikh, 'Belum ada tarikh', 'mute']]
         .forEach(([on, t, cl]) => { if (on) pc.appendChild(el('span', 'pill ' + cl, t)); });
       tr.append(
         el('td', 'nw', r.kawasan), el('td', 'r', String(r.bil)), pj, el('td', 'hide-n', r.kontraktor),
         el('td', 'r', r.nilai ? fmt2.format(r.nilai) : ''), el('td', 'nw', tarikh(r.siap)), st,
-        el('td', 'r' + (r.lewat ? ' late' : r.tamat14 ? ' soon' : ''), r.hari === null ? '' : String(r.hari)),
+        el('td', 'r' + (r.lewat ? ' late' : r.tamat14 ? ' soon' : ''), r.hari === null ? '' : r.hari < 0 ? 'Lewat ' + (-r.hari) + ' hari' : r.hari === 0 ? 'Hari ini' : r.hari + ' hari lagi'),
         el('td', 'nw hide-n', tarikh(r.kemaskini)), pc);
       tb.appendChild(tr);
       if (terbuka.has(r.id) && r.galeri.length) {
@@ -548,6 +597,7 @@
       document.querySelectorAll('.pie-tabs button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       pie();
     }));
+    $('b-csv').addEventListener('click', csv);
     let w = window.innerWidth;
     window.addEventListener('resize', () => { if (window.innerWidth !== w) { w = window.innerWidth; chart(); } });
   }
