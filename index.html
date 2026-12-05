@@ -128,6 +128,9 @@
   .eksport { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
   .big .pdt { margin: 0; font-size: 0.9rem; background: rgba(255,255,255,.15); padding: 4px 10px; border-radius: 8px; }
   [hidden] { display: none !important; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .jata { width: 80px; height: auto; flex: none; }
+  @media (max-width: 520px) { .jata { width: 56px; } .brand { gap: 12px; } }
 </style>
 <meta name="theme-color" content="#c8102e">
 <link rel="manifest" href="manifest.webmanifest">
@@ -139,10 +142,13 @@
 <main class="wrap">
   <header style="display:grid;gap:10px">
     <div class="hero-top">
-      <div>
+      <div class="brand">
+        <img class="jata" src="logo-selangor.png" alt="Jata Negeri Selangor" width="80" height="121">
+        <div>
         <p class="kicker">Pemantauan</p>
         <h1>Unit Pembangunan Fizikal</h1>
         <p class="muted">Status projek sehingga <b id="tarikh">—</b></p>
+        </div>
       </div>
       <p class="imbas"><b>PEMANTAUAN PROJEK SECARA LANGSUNG</b><br>Daerah Petaling 2026 · bit.ly/pantau-petaling<br><a class="cta" id="cta-pj" href="kemaskini.html" hidden>Kemas kini projek (PJ) →</a></p>
     </div>
