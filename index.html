@@ -253,7 +253,7 @@
 
   <details class="card">
     <summary>Takrif pantauan</summary>
-    <p class="muted small"><b>BM</b>: belum mula. <b>DP</b>: dalam pelaksanaan. <b>SS</b>: siap sepenuhnya. <b>Lewat</b>: tarikh siap dah lepas tetapi status masih BM atau DP. <b>Tamat 14 hari</b>: tarikh siap dalam 14 hari akan datang. <b>Siap Disember</b>: tarikh siap jatuh dalam bulan Disember, berisiko bayaran terbawa ke tahun depan; <b>Disember, belum mula</b> ialah yang paling berisiko. <b>Nilai siap</b>: nilai projek SS berbanding nilai semua projek PDT yang tidak batal. <b>Pelaksanaan PDT sahaja</b>: peratus siap tanpa projek PBT. <b>Tiada kemas kini</b>: kemas kini terakhir lebih 30 hari lalu, atau tiada tarikh langsung. <b>Belum ada tarikh</b>: projek tanpa tarikh siap. <b>Dilaksana PBT</b>: projek KSP yang dilaksanakan oleh PBT (MBPJ, MBSJ, MBSA), bukan PDT; dikira dalam jumlah projek tetapi tidak dipantau. Projek SS, Batal dan PBT tidak dipantau.</p>
+    <p class="muted small"><b>BM</b>: belum mula. <b>DP</b>: dalam pelaksanaan. <b>SS</b>: siap sepenuhnya. <b>Lewat</b>: tarikh siap dah lepas tetapi status masih BM atau DP. <b>Tamat 14 hari</b>: tarikh siap dalam 14 hari akan datang. <b>Siap Disember</b>: tarikh siap jatuh dalam bulan Disember, berisiko bayaran terbawa ke tahun depan; <b>Disember, belum mula</b> ialah yang paling berisiko. <b>Nilai siap</b>: nilai projek SS berbanding nilai semua projek PDT yang tidak batal. <b>Pelaksanaan PDT sahaja</b>: peratus siap tanpa projek PBT. Projek <b>Batal</b> tidak dikira dalam jumlah projek bagi semua peratus siap. <b>Tiada kemas kini</b>: kemas kini terakhir lebih 30 hari lalu, atau tiada tarikh langsung. <b>Belum ada tarikh</b>: projek tanpa tarikh siap. <b>Dilaksana PBT</b>: projek KSP yang dilaksanakan oleh PBT (MBPJ, MBSJ, MBSA), bukan PDT; dikira dalam jumlah projek tetapi tidak dipantau. Projek SS, Batal dan PBT tidak dipantau.</p>
   </details>
 
   <footer>Unit Pembangunan Fizikal, Pejabat Daerah dan Tanah Petaling.</footer>
@@ -356,10 +356,11 @@
     const L = { ADUN: 'Ahli Dewan Negeri', Parlimen: 'Parlimen', KSP: 'KSP', Negeri: 'Kerajaan Negeri' };
     const host = $('bars'); host.replaceChildren();
     ['Negeri', 'ADUN', 'Parlimen', 'KSP'].forEach((s) => {
-      const rs = rows.filter((r) => r.sumber === s); if (!rs.length) return;
+      const semua = rows.filter((r) => r.sumber === s); if (!semua.length) return;
+      const rs = semua.filter((r) => r.status !== 'BATAL'), bt = semua.length - rs.length;
       const ss = rs.filter((r) => r.status === 'SS').length, pb = rs.filter((r) => r.pbt).length;
       const nT = rs.filter((r) => !r.pbt && r.status !== 'BATAL').reduce((a, r) => a + (r.nilai || 0), 0), nS = rs.filter((r) => r.status === 'SS').reduce((a, r) => a + (r.nilai || 0), 0);
-      const row = el('div', 'bar-row'); const nm = el('div', 'nm', L[s]); nm.appendChild(el('small', '', rs.length + ' projek' + (pb ? ' · ' + pb + ' oleh PBT' : '')));
+      const row = el('div', 'bar-row'); const nm = el('div', 'nm', L[s]); nm.appendChild(el('small', '', rs.length + ' projek' + (pb ? ' · ' + pb + ' oleh PBT' : '') + (bt ? ' · ' + bt + ' batal' : '')));
       nm.appendChild(el('small', '', 'Nilai siap ' + rm(nS) + ' / ' + rm(nT)));
       const trk = el('div', 'trk'); const fill = el('i'); fill.style.width = (ss / rs.length * 100).toFixed(1) + '%'; trk.appendChild(fill);
       if (pb) { const f2 = el('i', 'pbt'); f2.style.width = (pb / rs.length * 100).toFixed(1) + '%'; trk.appendChild(f2); }
@@ -373,28 +374,30 @@
       const ng = new Map(); all.forEach((r) => { const k = r.kawasan.replace(/^[^·]*· /, ''); if (!ng.has(k)) ng.set(k, []); ng.get(k).push(r); });
       const det = el('details', 'card fold'); det.dataset.s = s;
       if (wasOpen.has(s) || (wide && !folds.dataset.init)) det.open = true;
-      const sum = el('summary'); sum.append(el('h2', '', FT[s][0] + ' ikut ' + FT[s][1]), el('span', 'muted', ng.size + ' ' + FT[s][1] + ' · ' + all.filter((r) => r.status === 'SS').length + '/' + all.length + ' siap'));
+      const sum = el('summary'); sum.append(el('h2', '', FT[s][0] + ' ikut ' + FT[s][1]), el('span', 'muted', ng.size + ' ' + FT[s][1] + ' · ' + all.filter((r) => r.status === 'SS').length + '/' + all.filter((r) => r.status !== 'BATAL').length + ' siap'));
       const box = el('div', 'bars compact'); det.append(sum, box);
-      (s === 'Negeri' ? [...ng] : [...ng].sort((a, b) => a[0].localeCompare(b[0], 'ms', { numeric: true }))).forEach(([k, rs]) => {
+      (s === 'Negeri' ? [...ng] : [...ng].sort((a, b) => a[0].localeCompare(b[0], 'ms', { numeric: true }))).forEach(([k, semua]) => {
+        const rs = semua.filter((r) => r.status !== 'BATAL'), bt = semua.length - rs.length;
         const ss = rs.filter((r) => r.status === 'SS').length, pb = rs.filter((r) => r.pbt).length, nil = rs.reduce((a, r) => a + (r.nilai || 0), 0);
         const row = el('div', 'bar-row'); const nm = el('div', 'nm', k);
-        nm.appendChild(el('small', '', rs.length + ' projek · RM ' + (nil >= 1e6 ? (nil / 1e6).toFixed(2) + ' juta' : fmt0.format(nil)) + (pb ? ' · ' + pb + ' PBT' : '')));
-        const trk = el('div', 'trk'); const fill = el('i'); fill.style.width = (ss / rs.length * 100).toFixed(1) + '%'; trk.appendChild(fill);
+        nm.appendChild(el('small', '', rs.length + ' projek · RM ' + (nil >= 1e6 ? (nil / 1e6).toFixed(2) + ' juta' : fmt0.format(nil)) + (pb ? ' · ' + pb + ' PBT' : '') + (bt ? ' · ' + bt + ' batal' : '')));
+        const trk = el('div', 'trk'); const fill = el('i'); fill.style.width = (rs.length ? ss / rs.length * 100 : 0).toFixed(1) + '%'; trk.appendChild(fill);
         if (pb) { const f2 = el('i', 'pbt'); f2.style.width = (pb / rs.length * 100).toFixed(1) + '%'; trk.appendChild(f2); }
-        row.append(nm, trk, el('span', 'v', ss + '/' + rs.length + ' siap')); box.appendChild(row);
+        row.append(nm, trk, el('span', 'v', rs.length ? ss + '/' + rs.length + ' siap' : 'Semua batal')); box.appendChild(row);
       });
       folds.appendChild(det);
     });
     folds.dataset.init = '1';
-    const tot = rows.length, ss = rows.filter((r) => r.status === 'SS').length, pct = Math.round(ss / tot * 100);
+    const nbt = rows.filter((r) => r.status === 'BATAL').length, tot = rows.length - nbt, ss = rows.filter((r) => r.status === 'SS').length, pct = Math.round(ss / tot * 100);
     const NS = 'http://www.w3.org/2000/svg', big = $('big'); big.replaceChildren();
     const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 120 120');
     const C = 2 * Math.PI * 50;
     svg.innerHTML = `<circle cx="60" cy="60" r="50" fill="none" stroke="#7d0a1c" stroke-width="13"/><circle cx="60" cy="60" r="50" fill="none" stroke="#f8d66d" stroke-width="13" stroke-dasharray="${C * pct / 100} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="70" text-anchor="middle" fill="#fff" font-size="30" font-weight="800">${pct}%</text>`;
     const npb = rows.filter((r) => r.pbt).length;
     big.append(svg, el('p', '', `${ss} daripada ${tot} projek siap sepenuhnya`));
+    if (nbt) big.appendChild(el('small', '', `Tidak termasuk ${nbt} projek yang dibatalkan`));
     if (npb) {
-      const pdt = rows.filter((r) => !r.pbt), sp = pdt.filter((r) => r.status === 'SS').length;
+      const pdt = rows.filter((r) => !r.pbt && r.status !== 'BATAL'), sp = pdt.filter((r) => r.status === 'SS').length;
       big.appendChild(el('small', '', `Termasuk ${npb} projek KSP yang dilaksana PBT`));
       big.appendChild(el('p', 'pdt', `Pelaksanaan PDT sahaja: ${sp}/${pdt.length} (${Math.round(sp / pdt.length * 100)}%)`));
     }
