@@ -103,7 +103,9 @@
 ["Tandas OKU Dewan Serbaguna MBPJ SS 3/14", "", 60518.0, "", "BM", "2026-12-03", ""],
 ["Longkang Jalan PJU 1/20 & sekitar", "", 135141.64, "", "BM", "2026-12-03", ""],
 ["Baik pulih taman permainan Pangsapuri Sri Aman", "", 50000.0, "", "BM", "2026-12-03", ""],
-["Baik pulih Balai Polis Kota Damansara", "", 57290.76, "", "BM", "2026-12-03", ""]]},
+["Baik pulih Balai Polis Kota Damansara", "", 57290.76, "", "BM", "2026-12-03", ""],
+["Bumbung laluan lobi Pangsapuri Vista Damansara", "", 50000.0, "", "BM", "2026-11-24", ""],
+["Taman permainan PKR Rampai Idaman, Prima Damansara", "", 50350.0, "", "BM", "2026-11-24", ""]]},
 {"k":"P107 Sungai Buloh","s":"Parlimen","p":[
 ["Gelanggang serbaguna Pejabat Daerah dan Tanah Petaling", "NA Pro Resources", 199980.0, "2026-06-08", "SS", "2026-07-28", ""],
 ["Turap jalan Lot 3496, Kg. Melayu Subang U4", "Top Strong Enterprise", 46800.0, "2026-09-11", "SS", "2026-09-05", ""],
@@ -135,8 +137,6 @@
 ["Lantai pejalan kaki SMK Bukit Gading", "AF Dream Enterprise", 40800.0, "2026-12-11", "SS", "2026-10-06", ""],
 ["Surau Ar-Razi, Bandar Pinggiran Subang U5", "Fizi Idaman Resources", 23883.0, "2026-12-11", "SS", "2026-12-03", ""],
 ["Turap jalan Lorong Ustaz Roslan, Kg. Melayu Subang", "Acropora Resources", 84755.0, "2027-02-02", "BM", "2026-12-01", ""],
-["Bumbung laluan lobi Pangsapuri Vista Damansara", "", 50000.0, "", "BM", "2026-11-24", ""],
-["Taman permainan PKR Rampai Idaman, Prima Damansara", "", 50350.0, "", "BM", "2026-11-24", ""],
 ["2 gelanggang hybrid (bola tampar & takraw) padang bola Sek. 7 Kota Damansara", "", 28600.0, "", "BM", "2026-12-03", ""],
 ["Gelanggang hybrid (bola tampar & takraw) Pangsapuri Gugusan Matahari, Sek. 4 Kota Damansara", "", 26022.0, "", "BM", "2026-12-03", ""]]},
 {"k":"P108 Shah Alam","s":"Parlimen","p":[
@@ -162,8 +162,9 @@
 ["Turap jalan PP Anggerik 16", "Intan Jati Construction & Trade", 50000.0, "", "BM", "2026-11-09", ""],
 ["CCTV Persatuan Penduduk Alam Suria U10", "Jm Dsufficient Sdn Bhd", 50000.0, "", "BM", "2026-11-09", ""],
 ["Lantai konkrit KRT Seksyen 16", "Inner Sculpt", 30720.0, "2027-01-11", "DP", "2026-12-03", ""],
-["Lampu solar Surau Al Amin Sek. 18", "Ingin Maju Resources", 50000.0, "", "BM", "2026-11-13", ""],
-["Turap jalan PP Anggerik 21, Sek. 24", "Zul Niaga Enterprise", 50000.0, "2027-01-11", "DP", "2026-12-03", ""]]},
+["Lampu solar Surau Al Amin Sek. 18", "Kalifma Electrical Engineering", 50000.0, "", "BM", "2026-11-13", ""],
+["Turap jalan PP Anggerik 21, Sek. 24", "Zul Niaga Enterprise", 50000.0, "2027-01-11", "DP", "2026-12-03", ""],
+["CCTV Persatuan Penduduk Dillenia U11", "", 50000.0, "", "BM", "2026-11-23", ""]]},
 {"k":"P111 Kota Raja","s":"Parlimen","p":[
 ["Penghawa dingin & Smart TV Tabika Perpaduan Rimau Indah", "", 10000.0, "", "DP", "2026-12-03", ""],
 ["Peralatan & kelengkapan pejabat Kampung Baru Hicom", "", 30000.0, "", "DP", "2026-12-03", ""]]},
