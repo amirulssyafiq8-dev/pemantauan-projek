@@ -1,5 +1,5 @@
 {
-"dikemaskini": "2026-12-15",
+"dikemaskini": "2026-12-16",
 "kawasan": [
 {"k":"N29 Seri Serdang","s":"ADUN","p":[
 ["Ruang pembuangan sampah SK Serdang", "Ckelon Enterprise", 18048.0, "2026-08-05", "SS", "2026-08-06", ""],
@@ -199,11 +199,11 @@
 ["Membaikpulih Kebocoran Bumbung di Surau Al Falah SMK Ttdi Jaya Shah Alam", "Pakat It Supplier", 41600.0, "2026-11-12", "SS", "2026-12-07", ""],
 ["Mengecat Semula Permukaan Dinding Luar Bangunan serta Kubah di Masjid Ar-Rahmah SS9 Sungai Way", "Safaira Resources", 42000.0, "2026-12-02", "SS", "2026-12-14", ""]]},
 {"k":"N33 Taman Medan","s":"KSP","p":[
-["Membina Bangunan Stor dan Pejabat Surau Pangsapuri Impian Baiduri Seksyen 51A", "Izzr Enterprise", 50000.0, "2026-11-12", "SS", "2026-12-12", ""],
-["Menaiktaraf Sebahagian Tingkap Kelas Sediaada di KAFA Integrasi Pinang Tunggal PJS 1", "Rozwani Maju Enterprise", 50000.0, "2026-11-12", "SS", "2026-12-12", ""],
+["Membina Bangunan Stor dan Pejabat Surau Pangsapuri Impian Baiduri Seksyen 51A", "Izzr Enterprise", 50000.0, "2026-11-12", "SS", "2026-12-15", ""],
+["Menaiktaraf Sebahagian Tingkap Kelas Sediaada di KAFA Integrasi Pinang Tunggal PJS 1", "Rozwani Maju Enterprise", 50000.0, "2026-11-12", "SS", "2026-12-15", ""],
 ["Menaiktaraf Lantai Dewan Memasak Persatuan Penduduk Blok E Pangsapuri Taman Medan Cahaya PJS 2", "Motech Engineering Resources", 50000.0, "2026-11-12", "SS", "2026-12-15", ""],
 ["Menaiktaraf Sebahagian Pentas Dewan di SRA Kg Medan 2 PJS 2", "Az Villa Enterprise", 50000.0, "2026-11-12", "SS", "2026-11-16", ""],
-["Menaiktaraf Dewan Orang Ramai di Pangsapuri Blok 11, Desa Mentari 3 PJS 2", "Dahliaadera Resources", 49980.0, "2026-11-12", "SS", "2026-12-01", ""]]},
+["Menaiktaraf Dewan Orang Ramai di Pangsapuri Blok 11, Desa Mentari 3 PJS 2", "Dahliaadera Resources", 49980.0, "2026-11-12", "SS", "2026-12-09", ""]]},
 {"k":"N34 Bukit Gasing","s":"KSP","p":[
 ["Menaiktaraf Kabin Komuniti Rukun Tetangga (KRT) di Seksyen 1B, Jalan Railway 1/2 Petaling Jaya", "Pembinaan Helmy Enterprise", 150000.0, "2026-11-26", "SS", "2026-12-09", ""],
 ["Laluan pejalan kaki mesra OKU kawasan komersial Sek. 5 & 8 PJ", "", 100000.0, "", "PBT", "2026-12-04", "", "MBPJ"]]},
@@ -213,16 +213,16 @@
 {"k":"N36 Bandar Utama","s":"KSP","p":[
 ["Dataran Kejat di Dalam Masjid Muhajideen, Damansara Utama", "Lizan Enterprise", 50000.0, "2026-11-18", "SS", "2026-12-01", ""],
 ["Menaiktaraf Dewan Balairaya Kampung Sungai Kayu Ara", "Oshu Enterprise", 50000.0, "2026-10-29", "SS", "2026-12-14", ""],
-["Membina Dinding Penghadang (hoarding Wall) di Tapak Tanah bawah Laluan TNB, Persiaran Tropicana Berhampiran Jalan BU11/1", "Akubina Construction", 30000.0, "2026-11-30", "SS", "2026-12-01", ""],
+["Membina Dinding Penghadang (hoarding Wall) di Tapak Tanah bawah Laluan TNB, Persiaran Tropicana Berhampiran Jalan BU11/1", "Akubina Construction", 30000.0, "2026-11-30", "SS", "2026-12-15", ""],
 ["Alatan senaman SS 4B/6, SS 4D/14, SS 25/8, SS 25/28 & Bukit Mayang Emas", "", 50000.0, "", "PBT", "2026-12-04", "", "MBPJ"],
 ["Gelanggang bola keranjang Sandy Park, SS 23/33 Damansara Jaya", "", 70000.0, "", "PBT", "2026-12-04", "", "MBPJ"]]},
 {"k":"N37 Bukit Lanjan","s":"KSP","p":[
-["Menaiktaraf Surau Al-Ukhuwah di Flat Sri Cempaka Bandar Sri Damansara", "Syazim Enterprise", 25000.0, "2026-10-29", "SS", "2026-12-01", ""],
+["Menaiktaraf Surau Al-Ukhuwah di Flat Sri Cempaka Bandar Sri Damansara", "Syazim Enterprise", 25000.0, "2026-10-29", "SS", "2026-12-15", ""],
 ["Menurap Jalan dan Tapak Parkir Kereta di Flat Mahogani Sri Damansara", "S & M Damai Enterprise", 49000.0, "2026-10-29", "SS", "2026-12-14", ""],
-["Pendawaian Semula Surau Khalifah Abu Bakar As Siddiq dan Menaiktaraf Tandas Muslimat di Apartment Bayu Damansara Damai", "Wazs Enterprise", 25000.0, "2026-10-29", "SS", "2026-12-14", ""],
+["Pendawaian Semula Surau Khalifah Abu Bakar As Siddiq dan Menaiktaraf Tandas Muslimat di Apartment Bayu Damansara Damai", "Wazs Enterprise", 25000.0, "2026-10-29", "SS", "2026-12-15", ""],
 ["Membaikpulih Taman Permainan dan Menambah Alatan Senaman di Desa Mutiara, Mutiara Damansara", "Kazara Technic Enterprise", 26000.0, "2026-10-29", "SS", "2026-12-14", ""]]},
 {"k":"N38 Paya Jaras","s":"KSP","p":[
-["Membekal dan Memasang Lampu Solar di Mukim Sungai Buloh 1, Dun Paya Jaras", "Labu Saing Enterprise", 109100.0, "2026-11-18", "SS", "2026-12-14", ""],
+["Membekal dan Memasang Lampu Solar di Mukim Sungai Buloh 1, Dun Paya Jaras", "Labu Saing Enterprise", 109100.0, "2026-11-18", "SS", "2026-12-15", ""],
 ["Menurap Semula Dataran Penjaja di Bandar Baru Sungai Buloh, Dun Paya Jaras", "Arixe Solutions", 140900.0, "2026-11-18", "SS", "", ""]]},
 {"k":"N39 Kota Damansara","s":"KSP","p":[
 ["Membina Alatan Senaman di Blok Rosa, Seksyen 7 Kota Damansara", "Nash Usha Enterprise", 35000.0, "2026-11-12", "SS", "2026-12-14", ""],
@@ -277,14 +277,14 @@
 ["Menurap Semula Jalan di Sebahagian Jalan Nikmat di Kampung Bukit Cherakah di Dalam", "Jaya Serasi Resources", 66460.0, "2026-09-30", "SS", "2026-10-07", ""],
 ["Menurap Semula Jalan di Jalan Tuan Haji Ayob Kampung Bukit Cherakah di Dalam", "Izzr Enterprise", 31565.0, "2026-09-30", "SS", "2026-12-07", ""],
 ["Membaikpulih Pembentung Konkrit serta Menurap Semula Permukaan Jalan di Sebahagian Jalan Dini di Dalam", "Ace One Resources", 76043.0, "2026-10-14", "SS", "2026-08-07", ""],
-["Menurap Semula Permukaan Jalan di Lorong Ikan Haruan 1/1 dan Lorong Ikan Haruan 2/1,2/2,2/3,2/4,2/5 di Kampung Bukit Lanchong Dalam", "Basel Engineering Sdn. Bhd", 155154.0, "2026-10-26", "SS", "2026-12-14", ""],
+["Menurap Semula Permukaan Jalan di Lorong Ikan Haruan 1/1 dan Lorong Ikan Haruan 2/1,2/2,2/3,2/4,2/5 di Kampung Bukit Lanchong Dalam", "Basel Engineering Sdn. Bhd", 155154.0, "2026-10-26", "SS", "2026-12-15", ""],
 ["Menurap Semula Permukaan Jalan di Sebahagian Jalan Bunga Melur di Kampung Baru Hicom di Dalam", "Double Zill Enterprise", 49998.0, "2026-10-26", "SS", "2026-12-14", ""],
 ["Membaikpulih dan Menurap Semula Jalan Jalan di Lorong 4D, Kampung Baru Seri Subang", "Zann Engineering Sdn Bhd", 156031.15, "2026-11-05", "SS", "2026-12-07", ""],
-["Menurap Lorong 6, Jalan Tempayan Emas 3 di Kampung Paya Jaras Dalam serta Sebahagian Jalan Delima 6 dan Lorong Lot 2937 Jalan Anggerik di Kampung Paya Jaras Hilir di Mukim Sungai Buloh 1", "Hani Idaman Cemerlang Resources", 121076.0, "2026-11-18", "SS", "2026-12-14", ""],
-["Membaikpulih dan Menurap Semula Jalan di Jalan Tiga Kampung Melayu Subang Tambahan", "Aarmill Baraqah Resources", 156624.56, "2026-11-27", "SS", "2026-10-27", ""],
-["Membaikpulih Sistem Saliran serta Menurap Semula Jalan di Lorong Lot 3495 Kampung Melayu Subang", "Sinar Jalin Enterprise", 149515.72, "2026-12-31", "DP", "2026-12-01", ""],
-["Menurap Semula Permukaan Jalan di Lorong Lot 921 di Kampung Bukit Lanchong di Dalam", "Azmina Teguh Enterprise", 95110.0, "2026-12-04", "SS", "2026-12-14", ""],
-["Menurap Semula Permukaan Jalan di Lorong Anggerik dan Sebahagian Jalan Bunga Raya di Kampung Kebun Bunga Dalam", "Idaman Gemilang Resources", 62700.0, "2026-12-17", "SS", "2026-12-14", ""]]},
+["Menurap Lorong 6, Jalan Tempayan Emas 3 di Kampung Paya Jaras Dalam serta Sebahagian Jalan Delima 6 dan Lorong Lot 2937 Jalan Anggerik di Kampung Paya Jaras Hilir di Mukim Sungai Buloh 1", "Hani Idaman Cemerlang Resources", 121076.0, "2026-11-18", "SS", "2026-12-15", ""],
+["Membaikpulih dan Menurap Semula Jalan di Jalan Tiga Kampung Melayu Subang Tambahan", "Aarmill Baraqah Resources", 156624.56, "2026-11-27", "SS", "2026-12-15", ""],
+["Membaikpulih Sistem Saliran serta Menurap Semula Jalan di Lorong Lot 3495 Kampung Melayu Subang", "Sinar Jalin Enterprise", 149515.72, "2026-12-31", "SS", "2026-12-15", ""],
+["Menurap Semula Permukaan Jalan di Lorong Lot 921 di Kampung Bukit Lanchong di Dalam", "Azmina Teguh Enterprise", 95110.0, "2026-12-04", "SS", "2026-12-15", ""],
+["Menurap Semula Permukaan Jalan di Lorong Anggerik dan Sebahagian Jalan Bunga Raya di Kampung Kebun Bunga Dalam", "Idaman Gemilang Resources", 62700.0, "2026-12-17", "SS", "2026-12-15", ""]]},
 {"k":"OS28000 (PM)","s":"Negeri","p":[
 ["Memasang Perabot Jalan di Kampung Merbau Sempak", "Teknik Lk Enterprise (inden)", 36590.0, "2026-03-05", "SS", "2026-03-17", ""],
 ["Penyelenggaraan Unit Pembangunan Fizikal, Pembangunan Masyarakat dan Surau", "Demang Sari Enterprise (inden)", 63670.0, "2026-05-18", "SS", "2026-06-10", ""],
@@ -301,7 +301,7 @@
 ["Penggantian Peralatan Pencegah Kebakaran yang Telah Rosak di Kompleks Pejabat Daerah dan Tanah Petaling", "Aifa Hardware & Electrical Enterprise", 188100.0, "2026-08-11", "SS", "2026-05-22", ""],
 ["Penyediaan Tandas di Pusat Pemindahan Sementara (pps) di Kompleks Kerajaan", "Syarikat Ahmad Basri", 150000.0, "2026-09-28", "SS", "2026-11-17", ""]]},
 {"k":"UPEN – Bangunan Kerajaan","s":"Negeri","p":[
-["Kerja Menaiktaraf Gelanggang Futsal di Kampung Bukit Cherakah di Dalam", "Arasy Jaya Resources", 100000.0, "2026-10-23", "SS", "2026-12-01", ""],
+["Kerja Menaiktaraf Gelanggang Futsal di Kampung Bukit Cherakah di Dalam", "Arasy Jaya Resources", 100000.0, "2026-10-23", "SS", "2026-12-15", ""],
 ["Menaiktaraf Balairaya JPKK di Kampung Baru Hicom, Dalam", "Ujiemas Enterprise", 89980.0, "2026-10-16", "SS", "2026-12-07", ""]]},
 {"k":"Kampung Baru","s":"Negeri","p":[
 ["Menaiktaraf Longkang di Kampung Baru Sungai Buloh Mukim Sg Buloh 1", "Zack Global Services", 88000.0, "2026-07-31", "SS", "2026-08-05", ""]]},
